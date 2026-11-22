@@ -5,139 +5,268 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Decor'Art Metais — Acessórios em aço para banheiro, cozinha e casa</title>
 <meta name="description" content="Toalheiros, porta papel higiênico, kits para banheiro, prateleiras e suportes em aço com pintura epóxi eletrostática. Fabricação própria em Birigui - SP.">
+<meta name="theme-color" content="#0b0b0a">
 <link rel="icon" href="img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#0d0d0d;--ink2:#1a1917;--gold:#e9b61e;--gold2:#c9981a;--paper:#f5f2ec;--card:#fff;--line:#e4dfd5;--mute:#77726a;--txt:#24221f;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif}
+:root{--ink:#0b0b0a;--ink2:#151412;--ink3:#1e1c19;--gold:#e9b61e;--gold2:#b98a12;--goldsoft:#f3d57a;--paper:#f4f1ea;--card:#fff;--line:#e2ddd2;--mute:#7a756c;--txt:#211f1c;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;--ease:cubic-bezier(.2,.7,.1,1);--ease2:cubic-bezier(.77,0,.18,1)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--txt);font-family:var(--sans);font-weight:400;line-height:1.55;-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
-.top{background:var(--gold);color:#111;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-align:center;padding:8px 16px;font-weight:500}
-header{background:var(--ink);color:#fff;position:sticky;top:0;z-index:40;border-bottom:1px solid #2a2824}
-.hd{display:flex;align-items:center;gap:28px;height:76px}
-.logo img{height:56px;width:auto}
-nav.main{display:flex;gap:26px;margin-left:auto;font-size:13px;letter-spacing:.14em;text-transform:uppercase}
-nav.main a{color:#d9d5cc;padding:6px 0;border-bottom:1px solid transparent;transition:.2s}
-nav.main a:hover{color:var(--gold);border-color:var(--gold)}
-.search{position:relative;width:230px}
-.search input{width:100%;background:#1c1b19;border:1px solid #34312c;color:#fff;border-radius:999px;padding:10px 16px 10px 38px;font:inherit;font-size:14px;outline:none}
-.search input:focus{border-color:var(--gold)}
-.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6}
-.burger{display:none;background:none;border:0;color:#fff;margin-left:auto;padding:8px}
-.hero{background:var(--ink);color:#fff;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;padding-top:72px;padding-bottom:84px}
-.eyebrow{font-size:12px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:500}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(42px,5.6vw,76px);line-height:1.02;margin:18px 0 22px;letter-spacing:-.01em}
+body{margin:0;background:var(--paper);color:var(--txt);font-family:var(--sans);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer;color:inherit}
+::selection{background:var(--gold);color:#111}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px}
+.eyebrow{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--gold);font-weight:500;display:inline-flex;align-items:center;gap:14px}
+.eyebrow:before{content:"";width:34px;height:1px;background:currentColor}
+.serif{font-family:var(--serif);font-weight:500}
+/* intro */
+#intro{position:fixed;inset:0;background:var(--ink);z-index:100;display:grid;place-items:center;transition:transform .9s var(--ease2) .1s}
+#intro.out{transform:translateY(-100%)}
+#intro img{width:190px;opacity:0;transform:scale(.94);animation:introLogo .8s var(--ease) .1s forwards}
+#intro i{position:absolute;left:50%;top:calc(50% + 86px);width:160px;height:1px;background:#2b2925;transform:translateX(-50%);overflow:hidden}
+#intro i:after{content:"";position:absolute;inset:0;background:var(--gold);transform:scaleX(0);transform-origin:left;animation:introBar 1s var(--ease2) .2s forwards}
+@keyframes introLogo{to{opacity:1;transform:none}}@keyframes introBar{to{transform:scaleX(1)}}
+/* progress */
+#prog{position:fixed;top:0;left:0;height:2px;background:var(--gold);width:100%;transform:scaleX(0);transform-origin:left;z-index:60}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;color:#fff;transition:background .4s,transform .45s var(--ease),border-color .4s;border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,10,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:#26241f}
+header.hide{transform:translateY(-100%)}
+.hd{display:flex;align-items:center;gap:30px;height:84px;transition:height .4s}
+header.solid .hd{height:68px}
+.logo img{height:58px;width:auto;transition:height .4s}header.solid .logo img{height:46px}
+nav.main{display:flex;gap:30px;margin-left:auto;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase}
+nav.main a{color:#d6d2c8;padding:8px 0;position:relative}
+nav.main a:after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--ease)}
+nav.main a:hover{color:#fff}nav.main a:hover:after,nav.main a.cur:after{transform:scaleX(1);transform-origin:left}
+.search{position:relative;width:44px;transition:width .5s var(--ease)}
+.search:focus-within,.search.has{width:230px}
+.search input{width:100%;height:44px;background:transparent;border:1px solid #3a372f;color:#fff;border-radius:999px;padding:0 16px 0 42px;font:inherit;font-size:14px;outline:none;cursor:pointer;transition:border-color .3s,background .3s}
+.search input::placeholder{color:transparent}.search:focus-within input,.search.has input{cursor:text;background:#161512;border-color:var(--gold)}.search:focus-within input::placeholder{color:#8d887d}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+.burger{display:none;background:none;border:0;color:#fff;padding:8px}
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;padding:130px 0 90px}
+.glow{position:absolute;width:780px;height:780px;border-radius:50%;background:radial-gradient(circle,rgba(233,182,30,.17),transparent 62%);left:var(--mx,70%);top:var(--my,30%);transform:translate(-50%,-50%);pointer-events:none;transition:left 1.2s var(--ease),top 1.2s var(--ease)}
+.hero .grid-lines{position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:calc(100%/6) 100%;pointer-events:none}
+.hero .wrap{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center;position:relative;width:100%}
+.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.3vw,96px);line-height:.98;margin:26px 0 28px;letter-spacing:-.015em}
 .hero h1 em{font-style:italic;color:var(--gold)}
-.hero p{color:#bdb8ad;font-size:18px;font-weight:300;max-width:500px;margin:0 0 34px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:2px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:.2s}
-.btn.gold{background:var(--gold);color:#111}.btn.gold:hover{background:#f6c93a}
-.btn.ghost{color:#fff;border-color:#4a463f}.btn.ghost:hover{border-color:var(--gold);color:var(--gold)}
-.hero .cta{display:flex;gap:14px;flex-wrap:wrap}
-.heroimg{position:relative}
-.heroimg img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:2px}
-.heroimg:before{content:"";position:absolute;inset:-14px 14px 14px -14px;border:1px solid var(--gold);opacity:.55;border-radius:2px}
-.heroimg img{position:relative}
-.stats{display:flex;gap:44px;margin-top:48px;padding-top:28px;border-top:1px solid #2c2a26}
-.stats b{display:block;font-family:var(--serif);font-size:34px;font-weight:500;color:var(--gold);line-height:1}
-.stats span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#9c978c}
-.perks{background:#141311;color:#d6d1c6;border-top:1px solid #26241f}
-.perks .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;padding-top:26px;padding-bottom:26px}
-.perk{display:flex;gap:14px;align-items:center;font-size:14px}
-.perk svg{flex:none;color:var(--gold)}.perk b{display:block;color:#fff;font-weight:500}
-section{padding:84px 0}
-.sh{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:38px}
-.sh h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,48px);line-height:1.05;margin:10px 0 0}
+.ln{display:block;overflow:hidden;padding-bottom:.08em}.ln>span{display:block;transform:translateY(112%);transition:transform 1.15s var(--ease2)}
+.go .ln>span{transform:none}.go .ln:nth-child(2)>span{transition-delay:.12s}.go .ln:nth-child(3)>span{transition-delay:.24s}
+.fade{opacity:0;transform:translateY(22px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.go .fade{opacity:1;transform:none}.go .f1{transition-delay:.05s}.go .f2{transition-delay:.5s}.go .f3{transition-delay:.65s}.go .f4{transition-delay:.85s}
+.hero p{color:#b9b4a9;font-size:18px;font-weight:300;max-width:480px;margin:0 0 38px}
+.cta{display:flex;gap:14px;flex-wrap:wrap}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:17px 32px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);isolation:isolate;transition:color .45s var(--ease),border-color .3s}
+.btn:before{content:"";position:absolute;inset:0;z-index:-1;transform:translateY(101%);transition:transform .55s var(--ease2)}
+.btn:hover:before{transform:none}
+.btn svg{transition:transform .45s var(--ease)}.btn:hover svg{transform:translateX(5px)}
+.btn.gold{background:var(--gold);color:#111}.btn.gold:before{background:#fff}
+.btn.ghost{color:#fff;border-color:#4c483f}.btn.ghost:before{background:var(--gold)}.btn.ghost:hover{color:#111;border-color:var(--gold)}
+.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.dark:before{background:var(--gold)}.btn.dark:hover{color:#111;border-color:var(--gold)}
+.btn.line{border-color:var(--txt);color:var(--txt)}.btn.line:before{background:var(--txt)}.btn.line:hover{color:#fff}
+.stats{display:flex;gap:52px;margin-top:58px;padding-top:30px;border-top:1px solid #2a2823}
+.stats b{display:block;font-family:var(--serif);font-size:44px;font-weight:500;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.stats span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#958f83}
+.collage{position:relative;aspect-ratio:1/1.08}
+.collage .a,.collage .b{position:absolute;overflow:hidden;clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease2)}
+.go .collage .a,.go .collage .b{clip-path:inset(0)}
+.collage .a{inset:0 0 14% 16%;transition-delay:.25s}.collage .b{left:0;bottom:0;width:46%;aspect-ratio:1/1;transition-delay:.55s;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);border:6px solid var(--ink)}
+.collage img{width:100%;height:100%;object-fit:cover;transform:scale(1.25);transition:transform 2s var(--ease)}
+.go .collage img{transform:scale(1.06)}
+.collage .frame{position:absolute;inset:-18px -18px 9% 22%;border:1px solid rgba(233,182,30,.5);opacity:0;transition:opacity 1.2s 1.1s}
+.go .collage .frame{opacity:1}
+.seal{position:absolute;left:-10px;top:-34px;z-index:3;width:132px;height:132px;opacity:0;transition:opacity 1s 1.2s}.go .seal{opacity:1}
+.seal svg{width:100%;height:100%;animation:spin 22s linear infinite}
+.seal b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:30px;color:var(--gold);font-weight:500}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#8a857a;display:flex;flex-direction:column;align-items:center;gap:10px}
+.scrollcue i{width:1px;height:44px;background:#3a372f;position:relative;overflow:hidden}
+.scrollcue i:after{content:"";position:absolute;left:0;top:0;width:1px;height:50%;background:var(--gold);animation:cue 2s var(--ease2) infinite}
+@keyframes cue{0%{transform:translateY(-100%)}100%{transform:translateY(220%)}}
+/* marquee */
+.mq{background:var(--gold);color:#111;overflow:hidden;white-space:nowrap;padding:16px 0;border-top:1px solid #111}
+.mq div{display:inline-flex;animation:mq 34s linear infinite}
+.mq span{font-family:var(--serif);font-size:25px;font-style:italic;padding:0 26px;display:inline-flex;align-items:center;gap:52px}
+.mq span:after{content:"✦";font-style:normal;font-size:13px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mq.xl{background:transparent;color:transparent;border:0;padding:10px 0 0}
+.mq.xl span{font-size:clamp(70px,11vw,170px);font-style:normal;-webkit-text-stroke:1px #4a463d;padding:0 34px;gap:68px;line-height:1.05}
+.mq.xl span:after{color:var(--gold);-webkit-text-stroke:0;font-size:26px}
+.mq.xl div{animation-duration:60s;animation-direction:reverse}
+/* reveal */
+[data-r]{opacity:0;transform:translateY(38px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+[data-r].in{opacity:1;transform:none}
+[data-r="clip"]{opacity:1;transform:none;transition:none}
+[data-r="clip"]:before{content:"";position:absolute;inset:-1px;background:var(--cv,var(--paper));z-index:5;transform-origin:bottom;transition:transform 1.3s var(--ease2);transition-delay:var(--d,0s);pointer-events:none}
+[data-r="clip"].in:before{transform:scaleY(0)}
+.fin [data-r="clip"]{--cv:var(--ink)}
+section{padding:120px 0}
+.sh{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:54px}
+.sh h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:1.02;margin:18px 0 0;letter-spacing:-.01em}
+.sh h2 em{font-style:italic;color:var(--gold2)}
 .sh .eyebrow{color:var(--gold2)}
-.sh a.more{font-size:13px;letter-spacing:.14em;text-transform:uppercase;border-bottom:1px solid var(--txt);padding-bottom:3px;white-space:nowrap}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cat{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#111;border-radius:2px}
-.cat img{width:100%;height:100%;object-fit:cover;opacity:.78;transition:transform .6s,opacity .3s}
-.cat:hover img{transform:scale(1.05);opacity:.6}
-.cat div{position:absolute;inset:auto 0 0 0;padding:60px 24px 22px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#fff}
-.cat h3{font-family:var(--serif);font-weight:500;font-size:28px;margin:0;line-height:1.1}
-.cat span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:2px;display:flex;flex-direction:column;transition:box-shadow .25s,transform .25s;position:relative}
-.card:hover{box-shadow:0 18px 40px -22px rgba(0,0,0,.35);transform:translateY(-3px)}
-.card .ph{aspect-ratio:1/1;background:#fff;overflow:hidden;border-bottom:1px solid var(--line)}
-.card .ph img{width:100%;height:100%;object-fit:cover}
-.card .ph.none{display:grid;place-items:center;background:#efebe3;color:var(--mute);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.card .bd{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
-.card .ct{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold2)}
-.card h3{font-size:15px;font-weight:400;margin:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em}
-.price{display:flex;align-items:baseline;gap:9px;margin-top:auto}
-.price b{font-size:20px;font-weight:600}.price s{color:var(--mute);font-size:13.5px}
-.off{position:absolute;top:10px;left:10px;background:var(--ink);color:var(--gold);font-size:11.5px;letter-spacing:.06em;padding:4px 8px;font-weight:500;z-index:1}
-.meta{font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center}
-.star{color:var(--gold2)}
-.band{background:var(--ink);color:#fff}
-.band .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.band h2{font-family:var(--serif);font-weight:500;font-size:clamp(32px,3.6vw,48px);line-height:1.08;margin:12px 0 18px}
-.band p{color:#bdb8ad;font-weight:300;font-size:17px}
-.band ul{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
-.band li{padding-left:22px;position:relative;color:#e3dfd6;font-size:15px}
-.band li:before{content:"";position:absolute;left:0;top:.6em;width:10px;height:1px;background:var(--gold)}
-.band img{width:100%;aspect-ratio:5/4;object-fit:cover;border-radius:2px}
-.tools{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:26px}
+.more{font-size:12px;letter-spacing:.2em;text-transform:uppercase;display:inline-flex;gap:12px;align-items:center;padding-bottom:6px;position:relative;white-space:nowrap}
+.more:after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:currentColor;transform-origin:left;transition:transform .5s var(--ease)}
+.more:hover:after{transform:scaleX(.35)}.more svg{transition:transform .45s var(--ease)}.more:hover svg{transform:translateX(6px)}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.cat{position:relative;display:block;overflow:hidden;background:#111;grid-column:span 4;aspect-ratio:4/4.6;color:#fff}
+.cat:nth-child(1),.cat:nth-child(6){grid-column:span 5}.cat:nth-child(2),.cat:nth-child(5){grid-column:span 3}
+.cat:nth-child(1),.cat:nth-child(2),.cat:nth-child(3),.cat:nth-child(4),.cat:nth-child(5),.cat:nth-child(6){aspect-ratio:auto;height:440px}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.72;transform:scale(1.02);transition:transform 1.4s var(--ease),opacity .6s}
+.cat:hover img{transform:scale(1.1);opacity:.5}
+.cat:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 35%,rgba(0,0,0,.88))}
+.cat .n{position:absolute;top:22px;left:24px;z-index:2;font-family:var(--serif);font-size:20px;color:var(--gold)}
+.cat .t{position:absolute;left:24px;right:24px;bottom:22px;z-index:2}
+.cat h3{font-family:var(--serif);font-weight:400;font-size:32px;margin:0 0 6px;line-height:1.05}
+.cat p{margin:0;font-size:13.5px;color:#c9c4b9;max-height:0;opacity:0;overflow:hidden;transition:max-height .6s var(--ease),opacity .5s,margin .6s}
+.cat:hover p{max-height:60px;opacity:1;margin-bottom:10px}
+.cat .go2{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:inline-flex;gap:10px;align-items:center}
+.cat .go2 svg{transition:transform .5s var(--ease)}.cat:hover .go2 svg{transform:translateX(8px)}
+.cat .bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--gold);z-index:3;transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease2)}
+.cat:hover .bar{transform:scaleX(1)}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px 22px}
+.card{display:flex;flex-direction:column;position:relative}
+.card .ph{position:relative;aspect-ratio:1/1.08;background:#fff;overflow:hidden;border:1px solid var(--line)}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease),opacity .7s var(--ease)}
+.card .ph img.alt{opacity:0}
+.card:hover .ph img{transform:scale(1.06)}.card:hover .ph img.alt{opacity:1}
+.card .ph.none{display:grid;place-items:center;background:#ebe6dc;color:var(--mute);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.card .view{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(11,11,10,.92);color:#fff;text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;padding:13px;transform:translateY(130%);transition:transform .55s var(--ease2);display:flex;justify-content:center;gap:10px;align-items:center}
+.card:hover .view{transform:none}.card .view svg{color:var(--gold)}
+.off{position:absolute;top:12px;left:12px;background:var(--ink);color:var(--gold);font-size:11px;letter-spacing:.08em;padding:5px 9px;font-weight:500;z-index:2}
+.card .bd{padding:16px 2px 0;display:flex;flex-direction:column;gap:6px;flex:1}
+.card .ct{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.card h3{font-size:15.5px;font-weight:400;margin:0;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s var(--ease)}
+.price{display:flex;align-items:baseline;gap:10px}
+.price b{font-size:19px;font-weight:500}.price s{color:var(--mute);font-size:13.5px}
+.meta{font-size:12.5px;color:var(--mute);display:flex;gap:6px;align-items:center}.star{color:var(--gold2)}
+/* carousel */
+.car{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px max(32px,calc((100vw - 1216px)/2)) 10px;cursor:grab}
+.car::-webkit-scrollbar{display:none}.car.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto}.car.drag a{pointer-events:none}
+.car .card{flex:0 0 300px;scroll-snap-align:start}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid #cfc9bc;background:transparent;display:grid;place-items:center;transition:.35s var(--ease)}
+.arrows button:hover{background:var(--ink);border-color:var(--ink);color:var(--gold)}
+/* finishes */
+.fin{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.fin .wrap{display:grid;grid-template-columns:.95fr 1.05fr;gap:80px;align-items:center}
+.fin h2{font-family:var(--serif);font-weight:400;font-size:clamp(36px,4.4vw,64px);line-height:1.02;margin:18px 0 20px}
+.fin h2 em{font-style:italic;color:var(--gold)}
+.fin p.lead{color:#b9b4a9;font-weight:300;font-size:17px;max-width:440px;margin:0 0 34px}
+.sw{display:flex;flex-direction:column;border-top:1px solid #2a2823}
+.sw button{display:flex;align-items:center;gap:22px;padding:22px 0;background:none;border:0;border-bottom:1px solid #2a2823;text-align:left;color:#8f8a7f;transition:color .4s,padding .5s var(--ease)}
+.sw button i{width:34px;height:34px;border-radius:50%;border:1px solid #57524a;flex:none;transition:transform .5s var(--ease),box-shadow .4s}
+.sw button span{font-family:var(--serif);font-size:34px;line-height:1;flex:1}
+.sw button small{font-family:var(--sans);font-size:11px;letter-spacing:.22em;text-transform:uppercase;opacity:0;transform:translateX(-10px);transition:.45s var(--ease);color:var(--gold)}
+.sw button.on{color:#fff;padding-left:14px}.sw button.on i{transform:scale(1.2);box-shadow:0 0 0 5px rgba(233,182,30,.22)}.sw button.on small{opacity:1;transform:none}
+.stage{position:relative;aspect-ratio:1/1.12;overflow:hidden}
+.stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .9s var(--ease),transform 1.6s var(--ease)}
+.stage img.on{opacity:1;transform:none}
+.stage .cap{position:absolute;left:0;bottom:0;background:var(--gold);color:#111;padding:12px 18px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;z-index:2}
+/* about */
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:90px;align-items:center}
+.about .pic{position:relative}.about .pic .im{overflow:hidden;aspect-ratio:5/4.4}
+.about .pic img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.about .pic .tag2{position:absolute;right:-28px;top:-28px;background:var(--ink);color:#fff;padding:26px 28px;max-width:220px}
+.about .pic .tag2 b{font-family:var(--serif);font-size:54px;line-height:.9;color:var(--gold);font-weight:500;display:block}
+.about .pic .tag2 span{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#aaa497}
+.about p{font-size:17px;color:#55514a;font-weight:300;max-width:500px}
+.feat{list-style:none;padding:0;margin:34px 0 0;border-top:1px solid var(--line)}
+.feat li{display:flex;gap:20px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--line);transition:padding .5s var(--ease)}
+.feat li:hover{padding-left:12px}
+.feat li i{font-family:var(--serif);font-style:normal;color:var(--gold2);font-size:19px;width:30px}
+.feat li b{font-weight:500;display:block}.feat li span{color:var(--mute);font-size:14.5px}
+/* cta band */
+.band{background:var(--ink);color:#fff;text-align:center;padding:130px 0;position:relative;overflow:hidden}
+.band h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,6vw,88px);line-height:1;margin:22px auto 36px;max-width:900px}
+.band h2 em{font-style:italic;color:var(--gold)}
+/* shop */
+.phd{background:var(--ink);color:#fff;padding:170px 0 70px;position:relative;overflow:hidden}
+.phd h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6vw,84px);line-height:1;margin:20px 0 14px}
+.phd p{color:#b9b4a9;font-weight:300;margin:0;font-size:17px;max-width:520px}
+.tools{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:30px 0 26px;position:sticky;top:68px;background:var(--paper);z-index:20}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
-.chip{border:1px solid var(--line);background:transparent;color:var(--txt);padding:9px 16px;border-radius:999px;font-size:13.5px;transition:.15s}
+.chip{border:1px solid var(--line);background:transparent;padding:10px 18px;border-radius:999px;font-size:13.5px;transition:.35s var(--ease)}
 .chip:hover{border-color:var(--txt)}.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
-select{font:inherit;font-size:14px;padding:9px 12px;border:1px solid var(--line);background:#fff;border-radius:2px;color:var(--txt)}
-.count{color:var(--mute);font-size:14px;margin-bottom:18px}
-.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.chip sup{font-size:10px;margin-left:5px;opacity:.6}
+select{font:inherit;font-size:14px;padding:10px 14px;border:1px solid var(--line);background:#fff;color:var(--txt)}
+.count{color:var(--mute);font-size:14px;margin-bottom:22px}
+.empty{padding:70px 0;text-align:center;color:var(--mute)}
+#grid .card{animation:up .8s var(--ease) both;animation-delay:calc(var(--i)*45ms)}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
 /* product */
-.crumbs{font-size:13px;color:var(--mute);padding:26px 0 0}.crumbs a:hover{color:var(--txt);text-decoration:underline}
-.pd{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;padding:26px 0 30px;align-items:start}
-.gal .big{background:#fff;border:1px solid var(--line);aspect-ratio:1/1;display:grid;place-items:center;overflow:hidden;border-radius:2px}
-.gal .big img{width:100%;height:100%;object-fit:contain}
-.thumbs{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
-.thumbs button{width:78px;height:78px;padding:0;border:1px solid var(--line);background:#fff;border-radius:2px;overflow:hidden}
-.thumbs button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pwrap{padding-top:110px}
+.crumbs{font-size:13px;color:var(--mute)}.crumbs a:hover{color:var(--txt)}
+.pd{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;padding:30px 0 40px;align-items:start}
+.gal{display:grid;grid-template-columns:84px 1fr;gap:14px}
+.thumbs{display:flex;flex-direction:column;gap:10px}
+.thumbs button{width:84px;height:84px;padding:0;border:1px solid var(--line);background:#fff;overflow:hidden;opacity:.55;transition:opacity .4s,border-color .4s}
+.thumbs button:hover{opacity:1}.thumbs button.on{opacity:1;border-color:var(--ink)}
 .thumbs img{width:100%;height:100%;object-fit:cover}
-.info{position:sticky;top:100px}
-.info h1{font-family:var(--serif);font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.1;margin:10px 0 14px}
-.info .price b{font-size:34px}.info .price s{font-size:17px}
+.big{position:relative;background:#fff;border:1px solid var(--line);aspect-ratio:1/1;overflow:hidden;cursor:zoom-in;animation:bigIn 1.2s var(--ease2) both}
+@keyframes bigIn{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.big img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.big img.sw2{opacity:0;transform:scale(1.04)}
+.big.zoom img{transform:scale(1.9);transition:opacity .5s,transform .25s}
+.info{position:sticky;top:96px}
+.info>*{animation:up .9s var(--ease) both}.info>*:nth-child(2){animation-delay:.08s}.info>*:nth-child(3){animation-delay:.16s}.info>*:nth-child(4){animation-delay:.24s}.info>*:nth-child(5){animation-delay:.32s}.info>*:nth-child(6){animation-delay:.4s}.info>*:nth-child(7){animation-delay:.48s}
+.info h1{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3.3vw,46px);line-height:1.06;margin:16px 0 14px}
+.info .price b{font-size:38px;font-family:var(--serif);font-weight:500}.info .price s{font-size:17px}
 .tag{background:var(--ink);color:var(--gold);font-size:12px;padding:4px 9px;letter-spacing:.06em}
-.info .buy{display:flex;flex-direction:column;gap:10px;margin:26px 0}
-.info .btn{justify-content:center;width:100%}
-.btn.dark{background:var(--ink);color:#fff;border-color:var(--ink)}.btn.dark:hover{background:#2a2824}
-.btn.line{border-color:var(--txt);color:var(--txt)}.btn.line:hover{background:var(--txt);color:#fff}
+.buy{display:flex;flex-direction:column;gap:10px;margin:28px 0}
 .assure{border-top:1px solid var(--line);padding-top:18px;display:grid;gap:10px;font-size:14px;color:#4d4943}
 .assure div{display:flex;gap:10px;align-items:center}.assure svg{color:var(--gold2);flex:none}
-.specs{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:8px}
-.specs td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}.specs td:first-child{color:var(--mute);width:46%}
-.desc{background:#fff;border:1px solid var(--line);padding:38px 42px;border-radius:2px;margin-bottom:20px}
-.desc h2{font-family:var(--serif);font-weight:500;font-size:30px;margin:0 0 18px}
-.desc .txt{white-space:pre-line;font-size:15.5px;line-height:1.7;color:#35322d;max-width:820px}
-footer{background:var(--ink);color:#aaa59a;padding:64px 0 30px;font-size:14.5px}
-.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px}
-footer h4{color:#fff;font-weight:500;font-size:12px;letter-spacing:.2em;text-transform:uppercase;margin:0 0 16px}
-footer a{display:block;padding:4px 0}footer a:hover{color:var(--gold)}
-footer .logo img{height:84px;margin-bottom:16px}
-.copy{border-top:1px solid #2a2824;margin-top:44px;padding-top:22px;font-size:12.5px;color:#7d786e;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}.hero .wrap,.band .wrap,.pd{grid-template-columns:1fr;gap:36px}.info{position:static}.perks .wrap{grid-template-columns:1fr 1fr}.heroimg{max-width:520px}}
-@media (max-width:760px){.heroimg:before{inset:-8px 8px 8px -8px}nav.main{display:none;position:absolute;top:100%;left:0;right:0;background:var(--ink);flex-direction:column;padding:16px 24px 22px;gap:14px;border-bottom:1px solid #2a2824}nav.main.open{display:flex}.burger{display:block;order:3;margin-left:0}.search{margin-left:auto;width:150px}.hd{gap:14px;height:66px}.logo img{height:46px}
-.grid{grid-template-columns:1fr 1fr;gap:12px}.cats{grid-template-columns:1fr 1fr;gap:12px}.cat h3{font-size:21px}.cat div{padding:40px 14px 14px}section{padding:56px 0}.hero .wrap{padding-top:44px;padding-bottom:56px}.stats{gap:26px}.stats b{font-size:27px}.sh{flex-direction:column;align-items:flex-start}.ft{grid-template-columns:1fr}.desc{padding:26px 20px}.band ul{grid-template-columns:1fr}.card .bd{padding:12px}.price b{font-size:18px}.wrap{padding:0 16px}}
-@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.specs{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:10px}
+.specs td{padding:11px 0;border-bottom:1px solid var(--line);vertical-align:top}.specs td:first-child{color:var(--mute);width:46%}
+.desc{display:grid;grid-template-columns:300px 1fr;gap:60px;border-top:1px solid var(--line);padding:70px 0 30px;margin-top:30px}
+.desc h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1.05;margin:16px 0 0}
+.desc .txt{white-space:pre-line;font-size:16px;line-height:1.75;color:#3a3732;max-width:760px}
+.mbuy{display:none}
+/* footer */
+footer{background:var(--ink);color:#a59f93;padding:0 0 30px;font-size:14.5px;overflow:hidden}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:48px;padding-top:70px}
+footer h4{color:#fff;font-weight:500;font-size:11px;letter-spacing:.24em;text-transform:uppercase;margin:0 0 18px}
+footer .ft a{display:block;padding:5px 0;transition:color .3s,padding .45s var(--ease)}footer .ft a:hover{color:var(--gold);padding-left:8px}
+footer .logo img{height:90px;margin-bottom:18px}
+.copy{border-top:1px solid #26241f;margin-top:50px;padding-top:22px;font-size:12.5px;color:#777267;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+#app{transition:opacity .28s ease}#app.leave{opacity:0}
+@media (max-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}.hero .wrap,.fin .wrap,.about .wrap,.pd{grid-template-columns:1fr;gap:50px}.info{position:static}.collage{max-width:520px;margin:0 auto;width:100%}.cat,.cat:nth-child(n){grid-column:span 6;height:340px}.desc{grid-template-columns:1fr;gap:24px}.about .pic .tag2{right:0;top:-20px}}
+@media (max-width:760px){.wrap{padding:0 20px}nav.main{display:none;position:fixed;inset:0;background:var(--ink);flex-direction:column;justify-content:center;align-items:center;gap:26px;font-size:15px;z-index:-1}nav.main.open{display:flex;animation:fadeIn .4s}@keyframes fadeIn{from{opacity:0}}
+.burger{display:block}.search{margin-left:auto}.search:focus-within,.search.has{width:170px}.hd{gap:12px;height:68px}.logo img{height:44px}
+.hero{padding:110px 0 80px;min-height:0}.stats{gap:26px;margin-top:40px}.stats b{font-size:32px}.seal{display:none}.collage .frame{inset:-10px -10px 10% 20%}.scrollcue{display:none}
+section{padding:76px 0}.sh{flex-direction:column;align-items:flex-start;margin-bottom:34px}
+.grid{grid-template-columns:1fr 1fr;gap:22px 12px}.cat,.cat:nth-child(n){grid-column:span 12;height:260px}.cat p{max-height:60px;opacity:1;margin-bottom:10px}
+.car{padding:4px 20px 10px;gap:14px}.car .card{flex-basis:230px}.arrows{display:none}
+.sw button span{font-size:27px}.about .pic .tag2{padding:18px 20px}.about .pic .tag2 b{font-size:40px}
+.phd{padding:120px 0 46px}.tools{top:68px;padding:18px 0}.chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px}.chip{white-space:nowrap}
+.pwrap{padding-top:90px}.gal{grid-template-columns:1fr}.thumbs{flex-direction:row;order:2;overflow-x:auto}.thumbs button{width:66px;height:66px;flex:none}
+.ft{grid-template-columns:1fr}.mq span{font-size:20px}.band{padding:90px 0}
+.mbuy{display:flex;position:fixed;left:0;right:0;bottom:0;background:rgba(11,11,10,.96);color:#fff;z-index:40;padding:12px 20px;align-items:center;gap:14px;justify-content:space-between;transform:translateY(100%);transition:transform .5s var(--ease)}.mbuy.on{transform:none}.mbuy b{font-family:var(--serif);font-size:24px}.mbuy .btn{padding:13px 22px}
+.card .view{display:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important;scroll-behavior:auto!important}[data-r],.fade,.ln>span{opacity:1!important;transform:none!important}[data-r="clip"]:before{display:none}.collage .a,.collage .b{clip-path:none!important}#intro{display:none}}
 </style>
 </head>
 <body>
-<div class="top">Fabricação própria · Enviado de Birigui – SP · Nota 4,8 em mais de 6 mil avaliações</div>
-<header><div class="wrap hd">
+<div id="intro"><img src="img/logo.png" alt=""><i></i></div>
+<div id="prog"></div>
+<header id="hdr"><div class="wrap hd">
  <a class="logo" href="#/" aria-label="Decor'Art Metais — início"><img src="img/logo.png" alt="Decor'Art Metais"></a>
  <nav class="main" id="nav"><a href="#/">Início</a><a href="#/loja">Loja</a><a href="#/c/toalheiros-parede">Toalheiros</a><a href="#/c/papel-higienico">Papel Higiênico</a><a href="#/c/kits">Kits</a><a href="#/c/cozinha">Cozinha</a></nav>
- <label class="search"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></label>
- <button class="burger" id="burger" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h18M3 12h18M3 17h18"/></svg></button>
+ <label class="search" id="sbox"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Buscar produto" aria-label="Buscar produto"></label>
+ <button class="burger" id="burger" aria-label="Abrir menu"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 8h18M3 16h18"/></svg></button>
 </div></header>
 <main id="app"></main>
-<footer><div class="wrap">
+<footer>
+ <div class="mq xl" aria-hidden="true"><div id="mqf"></div></div>
+ <div class="wrap">
  <div class="ft">
   <div><div class="logo"><img src="img/logo.png" alt="Decor'Art Metais"></div><p style="max-width:380px;margin:0">Acessórios em aço para banheiro, cozinha e casa, com pintura epóxi eletrostática e acabamento em preto fosco, branco e dourado. Produzidos no Brasil.</p></div>
   <div><h4>Categorias</h4><div id="fcats"></div></div>
-  <div><h4>Loja</h4><a href="https://shopee.com.br/decorartmetais" target="_blank" rel="noopener">Loja oficial na Shopee</a><a href="#/loja">Todos os produtos</a><span style="display:block;padding:4px 0">Enviado de Birigui – SP</span></div>
+  <div><h4>Loja</h4><a href="https://shopee.com.br/decorartmetais" target="_blank" rel="noopener">Loja oficial na Shopee</a><a href="#/loja">Todos os produtos</a><span style="display:block;padding:5px 0">Enviado de Birigui – SP</span></div>
  </div>
  <div class="copy"><span>© <span id="yr"></span> Decor'Art Metais. Todos os direitos reservados.</span><span>Preços e condições sujeitos a alteração; o valor final é o exibido na Shopee.</span></div>
 </div></footer>
@@ -146,102 +275,166 @@ const DATA={"cats": [{"id": "toalheiros-parede", "name": "Toalheiros de Parede",
 const SHOP="https://shopee.com.br/decorartmetais";
 const C=Object.fromEntries(DATA.cats.map(c=>[c.id,c])), I=Object.fromEntries(DATA.items.map(i=>[i.id,i]));
 const CATIMG={"toalheiros-parede":"img/p038.jpg","toalheiros-box":"img/p091.jpg","papel-higienico":"img/p076.jpg","kits":"img/p072.jpg","cozinha":"img/p101.jpg","casa":"img/p017.jpg"};
-const BEST=["22098854806","56201145918","22193168750","23097716598","22397662112","23293168719","23897383852","20699760107"];
+const BEST=["22098854806","56201145918","22193168750","23097716598","22397662112","23293168719","23897383852","20699760107","19097622321","18299252276"];
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
 const num=s=>parseFloat(s.replace(".","").replace(",","."));
 const off=i=>Math.round((1-num(i.price)/num(i.old))*100);
 const soldN=s=>!s?0:s.includes("mil")?1000:parseInt(s);
 const norm=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
-const ic={truck:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3 4.5 6v6c0 4.5 3 7.7 7.5 9 4.5-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>',tool:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M14.5 6.5a4 4 0 0 0 5 5L11 20a2.1 2.1 0 0 1-3-3z"/><path d="m14.5 6.5 2.5-2.5 3 3-2.5 2.5"/></svg>',star:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>'};
-function card(i){const o=off(i);return `<a class="card" href="#/p/${i.id}">${o>0?`<span class="off">-${o}%</span>`:""}
- ${i.imgs.length?`<div class="ph"><img loading="lazy" src="${i.imgs[0]}" alt="${esc(i.name)}"></div>`:`<div class="ph none">Foto em breve</div>`}
+const arr='<svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M0 5h16M12 1l4 4-4 4"/></svg>';
+const ic={truck:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6h11v10H2zM13 9h5l3 3v4h-8z"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>',shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 3 4.5 6v6c0 4.5 3 7.7 7.5 9 4.5-1.3 7.5-4.5 7.5-9V6z"/><path d="m9 12 2.2 2.2L15.2 10"/></svg>'};
+function card(i,k=0){const o=off(i);return `<a class="card" style="--i:${k}" href="#/p/${i.id}">${o>0?`<span class="off">-${o}%</span>`:""}
+ ${i.imgs.length?`<div class="ph"><img loading="lazy" src="${i.imgs[0]}" alt="${esc(i.name)}">${i.imgs[1]?`<img class="alt" loading="lazy" src="${i.imgs[1]}" alt="">`:""}<span class="view">Ver produto ${arr}</span></div>`:`<div class="ph none">Foto em breve</div>`}
  <div class="bd"><span class="ct">${esc(C[i.cat].name)}</span><h3>${esc(i.name)}</h3>
- <div class="meta">${i.rating?`<span class="star">★</span>${i.rating}`:""}${i.rating&&i.sold?" · ":""}${i.sold?`${i.sold} vendidos`:""}${!i.rating&&!i.sold?"Lançamento":""}</div>
- <div class="price"><b>R$ ${i.price}</b>${o>0?`<s>R$ ${i.old}</s>`:""}</div></div></a>`}
+ <div class="price"><b>R$ ${i.price}</b>${o>0?`<s>R$ ${i.old}</s>`:""}</div>
+ <div class="meta">${i.rating?`<span class="star">★</span>${i.rating}`:""}${i.rating&&i.sold?" · ":""}${i.sold?`${i.sold} vendidos`:""}${!i.rating&&!i.sold?"Lançamento":""}</div></div></a>`}
+const MQ=["Toalheiros","Porta papel higiênico","Kits para banheiro","Prateleiras","Preto fosco","Branco","Dourado","Aço com pintura epóxi"];
+const mqHTML=l=>{const s=l.map(t=>`<span>${t}</span>`).join("");return s+s};
 function home(){return `
-<div class="hero"><div class="wrap">
- <div><span class="eyebrow">Metais para banheiro, cozinha e casa</span>
- <h1>Aço, forma e <em>acabamento</em> para cada ambiente.</h1>
- <p>Toalheiros, porta papel higiênico, kits e prateleiras em aço com pintura epóxi eletrostática antiferrugem. Em preto fosco, branco e dourado.</p>
- <div class="cta"><a class="btn gold" href="#/loja">Ver a coleção</a><a class="btn ghost" href="#/c/kits">Kits para banheiro</a></div>
- <div class="stats"><div><b>4,8</b><span>Nota da loja</span></div><div><b>6,2 mil</b><span>Avaliações</span></div><div><b>${DATA.items.length}</b><span>Produtos</span></div></div></div>
- <div class="heroimg"><img src="img/p072.jpg" alt="Kit de acessórios preto fosco instalado em parede de pedra"></div>
-</div></div>
-<div class="perks"><div class="wrap">
- <div class="perk">${ic.shield}<div><b>Pintura epóxi eletrostática</b>Tratamento antiferrugem</div></div>
- <div class="perk">${ic.tool}<div><b>Instalação simples</b>Parafusos e buchas inclusos*</div></div>
- <div class="perk">${ic.truck}<div><b>Envio de Birigui – SP</b>Para todo o Brasil</div></div>
- <div class="perk">${ic.star}<div><b>Fabricado no Brasil</b>Há 6 anos na Shopee</div></div>
-</div></div>
+<div class="hero" id="hero"><div class="grid-lines"></div><div class="glow"></div><div class="wrap">
+ <div><span class="eyebrow fade f1">Metais para banheiro, cozinha e casa</span>
+ <h1><span class="ln"><span>Aço, forma</span></span><span class="ln"><span>e <em>acabamento</em></span></span><span class="ln"><span>em cada detalhe.</span></span></h1>
+ <p class="fade f2">Toalheiros, porta papel higiênico, kits e prateleiras em aço com pintura epóxi eletrostática antiferrugem. Em preto fosco, branco e dourado.</p>
+ <div class="cta fade f3"><a class="btn gold" href="#/loja">Ver a coleção ${arr}</a><a class="btn ghost" href="#/c/kits">Kits para banheiro</a></div>
+ <div class="stats fade f4"><div><b data-count="4.8" data-dec="1">0</b><span>Nota da loja</span></div><div><b data-count="6.2" data-dec="1" data-suf=" mil">0</b><span>Avaliações</span></div><div><b data-count="${DATA.items.length}">0</b><span>Produtos</span></div></div></div>
+ <div class="collage" id="collage"><div class="frame"></div>
+  <div class="a" data-px=".04"><img src="img/p072.jpg" alt="Kit de acessórios preto fosco instalado em parede de pedra"></div>
+  <div class="b" data-px="-.07"><img src="img/p038.jpg" alt="Toalheiros duplos em banheiro de mármore"></div>
+  <div class="seal"><svg viewBox="0 0 120 120"><defs><path id="cp" d="M60 60m-48 0a48 48 0 1 1 96 0a48 48 0 1 1-96 0"/></defs><text font-size="9.4" letter-spacing="3.1" fill="#d9d4c9" font-family="Jost,sans-serif"><textPath href="#cp">FABRICAÇÃO PRÓPRIA · BIRIGUI SP · AÇO E EPÓXI · </textPath></text></svg><b>DA</b></div>
+ </div>
+</div><div class="scrollcue">Role<i></i></div></div>
+<div class="mq" aria-hidden="true"><div>${mqHTML(MQ)}</div></div>
 <section><div class="wrap">
- <div class="sh"><div><span class="eyebrow">Categorias</span><h2>Encontre por ambiente</h2></div><a class="more" href="#/loja">Todos os produtos</a></div>
- <div class="cats">${DATA.cats.map(c=>`<a class="cat" href="#/c/${c.id}"><img loading="lazy" src="${CATIMG[c.id]}" alt=""><div><span>${DATA.items.filter(i=>i.cat==c.id).length} produtos</span><h3>${esc(c.name)}</h3></div></a>`).join("")}</div>
+ <div class="sh" data-r><div><span class="eyebrow">Categorias</span><h2>Encontre por <em>ambiente</em></h2></div><a class="more" href="#/loja">Todos os produtos ${arr}</a></div>
+ <div class="cats">${DATA.cats.map((c,k)=>`<a class="cat" data-r="clip" style="--d:${(k%3)*.12}s" href="#/c/${c.id}"><img loading="lazy" src="${CATIMG[c.id]}" alt=""><span class="n">0${k+1}</span><div class="t"><h3>${esc(c.name)}</h3><p>${esc(c.sub)}</p><span class="go2">${DATA.items.filter(i=>i.cat==c.id).length} produtos ${arr}</span></div><i class="bar"></i></a>`).join("")}</div>
 </div></section>
 <section style="padding-top:0"><div class="wrap">
- <div class="sh"><div><span class="eyebrow">Mais vendidos</span><h2>Os preferidos dos clientes</h2></div><a class="more" href="#/loja">Ver tudo</a></div>
- <div class="grid">${BEST.map(id=>card(I[id])).join("")}</div>
+ <div class="sh" data-r><div><span class="eyebrow">Mais vendidos</span><h2>Os preferidos <em>dos clientes</em></h2></div><div class="arrows"><button id="cp1" aria-label="Anterior"><svg width="18" height="10" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M18 5H2M6 1 2 5l4 4"/></svg></button><button id="cn1" aria-label="Próximo">${arr}</button></div></div></div>
+ <div class="car" id="car" data-r>${BEST.map((id,k)=>card(I[id],k)).join("")}</div>
+</section>
+<section class="fin"><div class="wrap">
+ <div data-r><span class="eyebrow">Acabamentos</span><h2>Três cores, <em>um padrão.</em></h2>
+  <p class="lead">A mesma pintura epóxi eletrostática antiferrugem, em três acabamentos para combinar com o seu projeto.</p>
+  <div class="sw" id="sw">
+   <button class="on" data-k="0" data-q="preto"><i style="background:#141414"></i><span>Preto fosco</span><small>Ver peças</small></button>
+   <button data-k="1" data-q="branco"><i style="background:#f4f2ee"></i><span>Branco</span><small>Ver peças</small></button>
+   <button data-k="2" data-q="dourado"><i style="background:#c9a23a"></i><span>Dourado</span><small>Ver peças</small></button>
+  </div></div>
+ <div class="stage" data-r="clip" id="stage"><img class="on" src="img/p094.jpg" alt="Porta papel higiênico preto fosco"><img loading="lazy" src="img/p026.jpg" alt="Porta papel higiênico branco"><img loading="lazy" src="img/p029.jpg" alt="Porta papel higiênico dourado"><span class="cap" id="cap">Porta papel 4 rolos · Preto fosco</span></div>
 </div></section>
-<section class="band"><div class="wrap">
- <img loading="lazy" src="img/p038.jpg" alt="Toalheiros duplos pretos em banheiro de mármore">
- <div><span class="eyebrow">Decor'Art Metais</span><h2>Feito para durar, desenhado para aparecer.</h2>
+<section class="about"><div class="wrap">
+ <div class="pic" data-r><div class="im"><img id="pximg" loading="lazy" src="img/p089.jpg" alt="Toalheiro triplo preto fosco com toalhas"></div><div class="tag2"><b data-count="6">0</b><span>anos de loja na Shopee</span></div></div>
+ <div data-r style="--d:.15s"><span class="eyebrow" style="color:var(--gold2)">Decor'Art Metais</span><h2 class="serif" style="font-weight:400;font-size:clamp(34px,4vw,56px);line-height:1.04;margin:18px 0 20px">Feito para durar, desenhado para aparecer.</h2>
  <p>Cada peça é produzida em aço e recebe pintura epóxi eletrostática, que protege contra ferrugem e mantém o acabamento por mais tempo.</p>
- <ul><li>Aço carbono e aço maciço</li><li>Preto fosco, branco e dourado</li><li>Kit de instalação incluso*</li><li>Produção nacional</li></ul>
- <p style="font-size:12.5px;margin-top:22px">*Consulte os itens inclusos na descrição de cada produto.</p></div>
-</div></section>`}
+ <ul class="feat"><li><i>01</i><div><b>Aço carbono e aço maciço</b><span>Estrutura firme para o uso de todos os dias.</span></div></li><li><i>02</i><div><b>Pintura epóxi eletrostática</b><span>Tratamento antiferrugem em todas as linhas.</span></div></li><li><i>03</i><div><b>Instalação simples</b><span>Consulte os itens inclusos na descrição de cada produto.</span></div></li><li><i>04</i><div><b>Produção nacional</b><span>Fabricado e enviado de Birigui – SP.</span></div></li></ul></div>
+</div></section>
+<div class="band"><div class="glow" style="--mx:50%;--my:60%"></div><div class="wrap" data-r style="position:relative"><span class="eyebrow">A coleção completa</span><h2>${DATA.items.length} peças para <em>organizar</em> com estilo.</h2><a class="btn gold" href="#/loja">Explorar a loja ${arr}</a></div></div>`}
 let st={cat:"all",q:"",sort:"pop"};
-function shop(){return `<section><div class="wrap">
- <div class="sh"><div><span class="eyebrow">Loja</span><h2 id="st"></h2><p id="ss" style="margin:8px 0 0;color:var(--mute)"></p></div></div>
- <div class="tools"><div class="chips" id="chips"></div>
+function shop(){return `<div class="phd"><div class="glow" style="--mx:80%;--my:20%"></div><div class="wrap" style="position:relative"><span class="eyebrow">Loja</span><h1 id="st"><span class="ln"><span></span></span></h1><p id="ss"></p></div></div>
+<div class="wrap"><div class="tools"><div class="chips" id="chips"></div>
  <select id="sort" aria-label="Ordenar"><option value="pop">Mais vendidos</option><option value="asc">Menor preço</option><option value="desc">Maior preço</option><option value="off">Maior desconto</option></select></div>
- <div class="count" id="count"></div><div class="grid" id="grid"></div></div></section>`}
+ <div class="count" id="count"></div><div class="grid" id="grid" style="padding-bottom:110px"></div></div>`}
 function drawShop(){
  const t=norm(st.q.trim());
  let l=DATA.items.filter(i=>(st.cat=="all"||i.cat==st.cat)&&(!t||norm(i.name+" "+C[i.cat].name).includes(t)));
  const s={pop:(a,b)=>soldN(b.sold)-soldN(a.sold),asc:(a,b)=>num(a.price)-num(b.price),desc:(a,b)=>num(b.price)-num(a.price),off:(a,b)=>off(b)-off(a)}[st.sort];
  l=[...l].sort(s);
- document.getElementById("st").textContent=st.cat=="all"?"Todos os produtos":C[st.cat].name;
- document.getElementById("ss").textContent=st.cat=="all"?"":C[st.cat].sub;
- document.getElementById("chips").innerHTML=`<button class="chip ${st.cat=="all"?"on":""}" data-c="all">Todos</button>`+DATA.cats.map(c=>`<button class="chip ${st.cat==c.id?"on":""}" data-c="${c.id}">${esc(c.name)}</button>`).join("");
+ document.querySelector("#st span span").textContent=st.cat=="all"?"Todos os produtos":C[st.cat].name;
+ document.getElementById("ss").textContent=st.cat=="all"?"A coleção completa da Decor'Art Metais.":C[st.cat].sub;
+ document.getElementById("chips").innerHTML=`<button class="chip ${st.cat=="all"?"on":""}" data-c="all">Todos<sup>${DATA.items.length}</sup></button>`+DATA.cats.map(c=>`<button class="chip ${st.cat==c.id?"on":""}" data-c="${c.id}">${esc(c.name)}<sup>${DATA.items.filter(i=>i.cat==c.id).length}</sup></button>`).join("");
  document.getElementById("count").textContent=l.length+(l.length==1?" produto":" produtos")+(t?` para “${st.q.trim()}”`:"");
- document.getElementById("grid").innerHTML=l.length?l.map(card).join(""):`<div class="empty" style="grid-column:1/-1">Nenhum produto encontrado. Tente outro termo ou categoria.</div>`;
+ document.getElementById("grid").innerHTML=l.length?l.map((i,k)=>card(i,Math.min(k,12))).join(""):`<div class="empty" style="grid-column:1/-1">Nenhum produto encontrado. Tente outro termo ou categoria.</div>`;
  document.getElementById("sort").value=st.sort;
 }
-function prod(i){const o=off(i);const rel=DATA.items.filter(x=>x.cat==i.cat&&x.id!=i.id).slice(0,4);
- const specs=Object.entries(i.attr);
- return `<div class="wrap">
+function prod(i){const o=off(i);const rel=DATA.items.filter(x=>x.cat==i.cat&&x.id!=i.id).slice(0,4);const specs=Object.entries(i.attr);
+ return `<div class="wrap pwrap">
  <div class="crumbs"><a href="#/">Início</a> / <a href="#/c/${i.cat}">${esc(C[i.cat].name)}</a> / ${esc(i.name)}</div>
  <div class="pd">
-  <div class="gal">${i.imgs.length?`<div class="big"><img id="big" src="${i.imgs[0]}" alt="${esc(i.name)}"></div>
-   ${i.imgs.length>1?`<div class="thumbs">${i.imgs.map((s,k)=>`<button class="${k?"":"on"}" data-s="${s}" aria-label="Foto ${k+1}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}`:`<div class="big" style="background:#efebe3;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:13px">Foto em breve</div>`}</div>
+  <div class="gal" ${i.imgs.length>1?"":'style="grid-template-columns:1fr"'}>${i.imgs.length>1?`<div class="thumbs">${i.imgs.map((s,k)=>`<button class="${k?"":"on"}" data-s="${s}" aria-label="Foto ${k+1}"><img src="${s}" alt=""></button>`).join("")}</div>`:""}
+   ${i.imgs.length?`<div class="big" id="bigw"><img id="big" src="${i.imgs[0]}" alt="${esc(i.name)}"></div>`:`<div class="big" style="display:grid;place-items:center;background:#ebe6dc;color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-size:12px;cursor:default">Foto em breve</div>`}</div>
   <div class="info"><span class="eyebrow" style="color:var(--gold2)">${esc(C[i.cat].name)}</span>
    <h1>${esc(i.name)}</h1>
-   <div class="meta" style="font-size:14px;margin-bottom:18px">${i.rating?`<span class="star">★</span>${i.rating} na Shopee`:"Lançamento"}${i.sold?` · ${i.sold} vendidos`:""}</div>
+   <div class="meta" style="font-size:14px;margin-bottom:20px">${i.rating?`<span class="star">★</span>${i.rating} na Shopee`:"Lançamento"}${i.sold?` · ${i.sold} vendidos`:""}</div>
    <div class="price"><b>R$ ${i.price}</b>${o>0?`<s>R$ ${i.old}</s><span class="tag">-${o}%</span>`:""}</div>
-   <div class="buy"><a class="btn dark" href="${i.url}" target="_blank" rel="noopener">Comprar na Shopee</a><a class="btn line" href="${SHOP}" target="_blank" rel="noopener">Falar com a loja</a></div>
+   <div class="buy" id="buy"><a class="btn dark" href="${i.url}" target="_blank" rel="noopener">Comprar na Shopee ${arr}</a><a class="btn line" href="${SHOP}" target="_blank" rel="noopener">Falar com a loja</a></div>
    <div class="assure"><div>${ic.shield}Compra e pagamento protegidos pela Shopee</div><div>${ic.truck}Enviado de Birigui – SP</div></div>
    ${specs.length?`<table class="specs">${specs.map(([k,v])=>`<tr><td>${esc(k)}</td><td>${esc(v)}</td></tr>`).join("")}</table>`:""}
   </div>
  </div>
- <div class="desc"><h2>Descrição do produto</h2><div class="txt">${esc(i.desc)}</div></div>
- ${rel.length?`<section style="padding:56px 0 84px"><div class="sh"><div><span class="eyebrow">Veja também</span><h2>Da mesma categoria</h2></div></div><div class="grid">${rel.map(card).join("")}</div></section>`:""}
- </div>`}
-const app=document.getElementById("app");
-function route(){
- const h=location.hash.replace(/^#\/?/,"");const [a,b]=h.split("/");
- document.getElementById("nav").classList.remove("open");
- if(a=="p"&&I[b]){app.innerHTML=prod(I[b]);document.title=I[b].name+" — Decor'Art Metais";
-  app.querySelectorAll(".thumbs button").forEach(t=>t.onclick=()=>{document.getElementById("big").src=t.dataset.s;app.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x==t))})}
- else if(a=="loja"||a=="c"){st.cat=a=="c"&&C[b]?b:"all";app.innerHTML=shop();drawShop();document.title=(st.cat=="all"?"Loja":C[st.cat].name)+" — Decor'Art Metais";
-  document.getElementById("chips").onclick=e=>{const c=e.target.dataset.c;if(c)location.hash=c=="all"?"#/loja":"#/c/"+c};
-  document.getElementById("sort").onchange=e=>{st.sort=e.target.value;drawShop()}}
- else{app.innerHTML=home();document.title="Decor'Art Metais — Acessórios em aço para banheiro, cozinha e casa"}
- window.scrollTo(0,0);
+ <div class="desc" data-r><div><span class="eyebrow" style="color:var(--gold2)">Detalhes</span><h2>Descrição do produto</h2></div><div class="txt">${esc(i.desc)}</div></div>
+ ${rel.length?`<section style="padding:80px 0 110px"><div class="sh" data-r><div><span class="eyebrow">Veja também</span><h2>Da mesma <em>categoria</em></h2></div><a class="more" href="#/c/${i.cat}">Ver categoria ${arr}</a></div><div class="grid">${rel.map((r,k)=>`<div data-r style="--d:${k*.08}s">${card(r)}</div>`).join("")}</div></section>`:""}
+ </div><div class="mbuy" id="mbuy"><b>R$ ${i.price}</b><a class="btn gold" href="${i.url}" target="_blank" rel="noopener">Comprar</a></div>`}
+/* ---------- behaviour ---------- */
+const app=document.getElementById("app"),hdr=document.getElementById("hdr");
+let io;
+function observe(){
+ const els=app.querySelectorAll("[data-r]");
+ if(RM||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+ io&&io.disconnect();io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+ els.forEach(e=>io.observe(e));
 }
-window.addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/loja")&&!location.hash.startsWith("#/c/")){st.q="";document.getElementById("q").value=""}route()});
-document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;if(document.getElementById("grid"))drawShop();else{st.cat="all";location.hash="#/loja"}});
+function count(el){const to=+el.dataset.count,dec=+(el.dataset.dec||0),suf=el.dataset.suf||"";const f=v=>v.toFixed(dec).replace(".",",")+suf;
+ if(RM){el.textContent=f(to);return}const t0=performance.now(),D=1600;
+ (function tick(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,4);el.textContent=f(to*e);p<1&&requestAnimationFrame(tick)})(t0)}
+function counters(){const cs=app.querySelectorAll("[data-count]");if(!("IntersectionObserver" in window)){cs.forEach(count);return}
+ const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){count(e.target);o.unobserve(e.target)}}),{threshold:.6});cs.forEach(c=>o.observe(c))}
+function initHome(){
+ const hero=document.getElementById("hero");
+ requestAnimationFrame(()=>setTimeout(()=>hero.classList.add("go"),introDone?80:1150));
+ if(!RM)hero.addEventListener("pointermove",e=>{const r=hero.getBoundingClientRect();const g=hero.querySelector(".glow");g.style.setProperty("--mx",((e.clientX-r.left)/r.width*100)+"%");g.style.setProperty("--my",((e.clientY-r.top)/r.height*100)+"%");
+  const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;hero.querySelectorAll("[data-px]").forEach(el=>{const k=+el.dataset.px*600;el.style.transform=`translate(${dx*k}px,${dy*k}px)`;el.style.transition="clip-path 1.4s var(--ease2), transform .9s var(--ease)"})});
+ const car=document.getElementById("car"),step=()=>Math.min(car.clientWidth*.8,660);
+ document.getElementById("cn1").onclick=()=>car.scrollBy({left:step(),behavior:"smooth"});
+ document.getElementById("cp1").onclick=()=>car.scrollBy({left:-step(),behavior:"smooth"});
+ let down=false,sx=0,sl=0,moved=0;
+ car.addEventListener("pointerdown",e=>{if(e.pointerType!="mouse")return;down=true;sx=e.clientX;sl=car.scrollLeft;moved=0});
+ addEventListener("pointermove",e=>{if(!down)return;const d=e.clientX-sx;moved=Math.abs(d);if(moved>6)car.classList.add("drag");car.scrollLeft=sl-d});
+ addEventListener("pointerup",()=>{if(!down)return;down=false;setTimeout(()=>car.classList.remove("drag"),30)});
+ car.addEventListener("click",e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);
+ car.addEventListener("dragstart",e=>e.preventDefault());
+ const sw=document.getElementById("sw"),imgs=[...document.querySelectorAll("#stage img")],caps=["Preto fosco","Branco","Dourado"];
+ const pick=b=>{sw.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x==b));imgs.forEach((m,k)=>m.classList.toggle("on",k==b.dataset.k));document.getElementById("cap").textContent="Porta papel 4 rolos · "+caps[b.dataset.k]};
+ sw.querySelectorAll("button").forEach(b=>{b.addEventListener("mouseenter",()=>pick(b));b.addEventListener("focus",()=>pick(b));b.addEventListener("click",()=>{if(b.classList.contains("on")&&b.dataset.armed){st.q=b.dataset.q;const q=document.getElementById("q");q.value=st.q;document.getElementById("sbox").classList.add("has");location.hash="#/loja"}else{pick(b);sw.querySelectorAll("button").forEach(x=>delete x.dataset.armed);b.dataset.armed=1}});b.addEventListener("mouseenter",()=>b.dataset.armed=1)});
+}
+function initProd(){
+ const big=document.getElementById("big"),bw=document.getElementById("bigw");if(!big)return;
+ app.querySelectorAll(".thumbs button").forEach(t=>t.onclick=()=>{if(t.classList.contains("on"))return;app.querySelectorAll(".thumbs button").forEach(x=>x.classList.toggle("on",x==t));big.classList.add("sw2");setTimeout(()=>{big.src=t.dataset.s;big.onload=()=>big.classList.remove("sw2");if(big.complete)big.classList.remove("sw2")},RM?0:260)});
+ if(matchMedia("(hover:hover)").matches&&!RM){bw.addEventListener("mousemove",e=>{const r=bw.getBoundingClientRect();big.style.transformOrigin=((e.clientX-r.left)/r.width*100)+"% "+((e.clientY-r.top)/r.height*100)+"%";bw.classList.add("zoom")});bw.addEventListener("mouseleave",()=>bw.classList.remove("zoom"))}
+}
+let introDone=false,first=true;
+function render(){
+ const h=location.hash.replace(/^#\/?/,"");const [a,b]=h.split("/");let kind="home";
+ document.getElementById("nav").classList.remove("open");
+ if(a=="p"&&I[b]){kind="prod";app.innerHTML=prod(I[b]);document.title=I[b].name+" — Decor'Art Metais";initProd()}
+ else if(a=="loja"||a=="c"){kind="shop";st.cat=a=="c"&&C[b]?b:"all";app.innerHTML=shop();drawShop();document.title=(st.cat=="all"?"Loja":C[st.cat].name)+" — Decor'Art Metais";
+  requestAnimationFrame(()=>setTimeout(()=>app.querySelector(".phd").classList.add("go"),60));
+  document.getElementById("chips").onclick=e=>{const c=e.target.closest("[data-c]");if(c)location.hash=c.dataset.c=="all"?"#/loja":"#/c/"+c.dataset.c};
+  document.getElementById("sort").onchange=e=>{st.sort=e.target.value;drawShop()}}
+ else{app.innerHTML=home();document.title="Decor'Art Metais — Acessórios em aço para banheiro, cozinha e casa";initHome()}
+ document.body.dataset.kind=kind;
+ document.querySelectorAll("#nav a").forEach(l=>l.classList.toggle("cur",l.getAttribute("href")==(location.hash||"#/")));
+ window.scrollTo(0,0);onScroll();observe();counters();
+}
+function route(){if(first||RM){first=false;render();return}app.classList.add("leave");setTimeout(()=>{render();app.classList.remove("leave")},260)}
+let ly=0;
+function onScroll(){const y=scrollY,kind=document.body.dataset.kind;
+ hdr.classList.toggle("solid",y>40||kind=="prod");
+ hdr.classList.toggle("hide",y>ly&&y>500&&!document.getElementById("nav").classList.contains("open")&&document.activeElement.id!="q");ly=y;
+ const max=document.documentElement.scrollHeight-innerHeight;document.getElementById("prog").style.transform=`scaleX(${max>0?y/max:0})`;
+ const px=document.getElementById("pximg");if(px&&!RM){const r=px.parentElement.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight)px.style.transform=`translateY(${-(r.top+r.height/2-innerHeight/2)*.09-30}px)`}
+ const mb=document.getElementById("mbuy"),buy=document.getElementById("buy");if(mb&&buy)mb.classList.toggle("on",buy.getBoundingClientRect().bottom<60);
+}
+addEventListener("scroll",()=>requestAnimationFrame(onScroll),{passive:true});
+addEventListener("hashchange",()=>{if(!location.hash.startsWith("#/loja")&&!location.hash.startsWith("#/c/")){st.q="";const q=document.getElementById("q");q.value="";document.getElementById("sbox").classList.remove("has")}route()});
+document.getElementById("q").addEventListener("input",e=>{st.q=e.target.value;document.getElementById("sbox").classList.toggle("has",!!st.q);if(document.getElementById("grid"))drawShop();else{st.cat="all";location.hash="#/loja"}});
 document.getElementById("burger").onclick=()=>document.getElementById("nav").classList.toggle("open");
 document.getElementById("fcats").innerHTML=DATA.cats.map(c=>`<a href="#/c/${c.id}">${esc(c.name)}</a>`).join("");
+document.getElementById("mqf").innerHTML=mqHTML(["Decor'Art Metais","Banheiro","Cozinha","Casa"]);
 document.getElementById("yr").textContent=new Date().getFullYear();
+const intro=document.getElementById("intro");
+if(RM||sessionStorageSeen()){intro.remove();introDone=true}else{setTimeout(()=>{intro.classList.add("out");introDone=true;setTimeout(()=>intro.remove(),1100)},1150)}
+function sessionStorageSeen(){try{if(sessionStorage.getItem("da_i"))return true;sessionStorage.setItem("da_i","1")}catch(e){}return false}
 route();
 </script>
 </body>
