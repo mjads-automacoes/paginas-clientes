@@ -24,12 +24,11 @@ h2{font-size:clamp(28px,3.6vw,44px);line-height:1.12;letter-spacing:-.02em;color
 
 /* header */
 header{position:fixed;inset:0 0 auto;z-index:50;transition:background .3s,box-shadow .3s}
-header.s{background:rgba(255,255,255,.94);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+header.s{background:rgba(4,16,63,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{height:52px;background:#fff;border-radius:10px;padding:6px 12px}
-header.s .logo{padding:0}
+.logo{height:64px;display:block;filter:drop-shadow(1px 0 0 #fff) drop-shadow(-1px 0 0 #fff) drop-shadow(0 1px 0 #fff) drop-shadow(0 -1px 0 #fff) drop-shadow(0 6px 18px rgba(0,0,0,.25))}
 .nav nav{display:flex;gap:30px;font-weight:600;font-size:15px;color:#fff}
-header.s .nav nav{color:var(--ink)}
+
 .nav nav a{opacity:.85;transition:opacity .2s}.nav nav a:hover{opacity:1}
 .nav .btn{padding:13px 22px;font-size:15px}
 
@@ -56,6 +55,34 @@ header.s .nav nav{color:var(--ink)}
 .scroll:after{content:"";position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}
 @keyframes sc{to{transform:translateY(14px);opacity:0}}
 
+.blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;animation:drift 14s ease-in-out infinite alternate}
+.b1{width:520px;height:520px;background:#0b93d8;top:-120px;right:-80px}
+.b2{width:420px;height:420px;background:#3b2bd6;bottom:-160px;left:-120px;animation-delay:-6s}
+@keyframes drift{to{transform:translate(-60px,50px) scale(1.15)}}
+.flake{position:absolute;right:-140px;top:50%;width:720px;height:720px;margin-top:-360px;color:rgba(127,211,255,.10);animation:spin 80s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero h1 em{background:linear-gradient(90deg,#7fd3ff,#fff,#7fd3ff);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.stock{box-shadow:0 30px 80px -30px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.15);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes inrow{from{opacity:0;transform:translateX(16px)}to{opacity:1;transform:none}}
+.mq{background:#04103f;overflow:hidden;padding:26px 0;border-top:1px solid rgba(255,255,255,.08)}
+.mq .t{display:flex;gap:48px;width:max-content;animation:mq 40s linear infinite}
+.mq span{font-size:clamp(26px,3.4vw,44px);font-weight:800;letter-spacing:-.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.2px rgba(127,211,255,.55);display:flex;align-items:center;gap:48px}
+.mq span:nth-child(odd){color:#fff;-webkit-text-stroke:0}
+.mq span:after{content:"❄";font-size:.6em;color:#0b93d8;-webkit-text-stroke:0}
+@keyframes mq{to{transform:translateX(-50%)}}
+#setores{background:radial-gradient(900px 500px at 15% 0,#0a2594 0,transparent 60%),#04103f;color:#fff}
+#setores h2{color:#fff}#setores .lead{color:rgba(255,255,255,.7)}
+#setores .card{background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.1);backdrop-filter:blur(6px)}
+#setores .card:after{content:"";position:absolute;inset:0;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(11,147,216,.25),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+#setores .card:hover:after{opacity:1}
+#setores .card:hover{box-shadow:0 30px 60px -30px rgba(11,147,216,.6);border-color:rgba(11,147,216,.5)}
+#setores .card h3{color:#fff}#setores .card p{color:rgba(255,255,255,.65)}
+#setores .ic{background:linear-gradient(135deg,#0b93d8,#0a2594);color:#fff;box-shadow:0 10px 24px -8px rgba(11,147,216,.7)}
+#setores .card li{background:rgba(11,147,216,.15);color:#7fd3ff}
+#setores .card a.lnk{color:#7fd3ff}
+.cta .flake{right:auto;left:-200px}
 /* stats */
 .stats{background:#fff;border-bottom:1px solid var(--line)}
 .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
@@ -201,7 +228,7 @@ footer .cp{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,25
 </div></header>
 
 <section class="hero">
- <canvas id="frost"></canvas>
+ <span class="blob b1"></span><span class="blob b2"></span><svg class="flake" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><g id="arm"><path d="M50 50V6M50 16l-7-7M50 16l7-7M50 28l-9-8M50 28l9-8"/></g><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/></svg><canvas id="frost"></canvas>
  <div class="wrap">
   <div>
    <span class="pill rv"><i></i>Estoque à pronta entrega · 3 lojas na Baixada</span>
@@ -224,6 +251,7 @@ footer .cp{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,25
  <span class="scroll"></span>
 </section>
 
+<div class="mq"><div class="t" id="mqt"></div></div>
 <div class="stats"><div class="wrap">
  <div class="stat rv"><b><span data-count="10000">0</span>+</b><span>produtos em estoque</span></div>
  <div class="stat rv d1"><b><span data-count="3">0</span></b><span>lojas físicas</span></div>
@@ -311,7 +339,7 @@ footer .cp{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,25
  </div>
 </div></section>
 
-<section class="cta"><div class="wrap">
+<section class="cta"><svg class="flake" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="2.2"><use href="#arm"/><use href="#arm" transform="rotate(60 50 50)"/><use href="#arm" transform="rotate(120 50 50)"/><use href="#arm" transform="rotate(180 50 50)"/><use href="#arm" transform="rotate(240 50 50)"/><use href="#arm" transform="rotate(300 50 50)"/></svg><div class="wrap" style="position:relative">
  <h2 class="rv">Precisa de uma peça agora?</h2>
  <p class="rv d1">Fale com a loja mais próxima e confirme a disponibilidade antes de sair.</p>
  <button class="btn rv d2" data-wa><svg><use href="#wa"/></svg>Chamar no WhatsApp</button>
@@ -319,7 +347,7 @@ footer .cp{margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,25
 
 <footer><div class="wrap">
  <div class="g">
-  <div><img class="logo" src="img/logo.png" alt="Central Frio" style="background:#fff;border-radius:10px;padding:6px 12px"><p style="margin-top:16px;max-width:320px">Peças, componentes e ferramentas de refrigeração à pronta entrega em Santos e no Guarujá.</p></div>
+  <div><img class="logo" src="img/logo.png" alt="Central Frio"><p style="margin-top:16px;max-width:320px">Peças, componentes e ferramentas de refrigeração à pronta entrega em Santos e no Guarujá.</p></div>
   <div><h5>Lojas</h5><div id="ftLojas" style="display:grid;gap:8px"></div></div>
   <div><h5>Contato</h5><p>centralfrio@live.com</p><p style="margin-top:8px">Seg a sex: 08h às 18h<br>Sáb: 08h às 13h</p></div>
  </div>
@@ -373,6 +401,9 @@ document.addEventListener('click',e=>{
  window.open('https://wa.me/'+l.wa+'?text='+encodeURIComponent(msg),'_blank');fechar();setor='';
 });
 
+const W=['Linha branca','Compressores','Placas eletrônicas','Tubos de cobre','Gás refrigerante','Câmaras frias','Ar-condicionado','Ferramentas','Sensores','Filtros'];
+document.getElementById('mqt').innerHTML=[...W,...W].map(w=>'<span>'+w+'</span>').join('');
+document.querySelectorAll('#setores .card').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 // header
 const hd=document.getElementById('hd');
 addEventListener('scroll',()=>hd.classList.toggle('s',scrollY>40),{passive:true});
