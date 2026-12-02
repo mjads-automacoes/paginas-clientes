@@ -8,7 +8,7 @@ let renderer;
 try {
   renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { host.classList.add('nogl'); throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+let PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(PR);
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
@@ -37,7 +37,7 @@ const cam = new T.PerspectiveCamera(28, 1, 0.1, 50);
 /* ---------- luzes ---------- */
 scene.add(new T.HemisphereLight(0xcfe8ff, 0x050a1e, 0.55));
 const key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(-2.6, 4.2, 6); scene.add(key);
-key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
 Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 });
 const fill = new T.DirectionalLight(0xdfeaff, .7); fill.position.set(4, 1.5, 5); scene.add(fill);
 const rim = new T.DirectionalLight(0x6fbfff, .9); rim.position.set(5, 2, -4); scene.add(rim);
@@ -60,7 +60,7 @@ const softTex = (() => {
 const fridge = new T.Group(); scene.add(fridge);
 const W = 1.3, H = 2.05, D = 0.74, PL = 0.36;           // largura, altura, profundidade, rodapé
 const y0 = -H / 2, top = H / 2, floorY = y0 + PL;       // base, topo, piso interno
-const black = new T.MeshPhysicalMaterial({ color: 0x0d0e11, roughness: .42, metalness: .35, clearcoat: .5, clearcoatRoughness: .35 });
+const black = M({ color: 0x0d0e11, roughness: .34, metalness: .45 });
 const blackMat = M({ color: 0x0a0a0c, roughness: .7, metalness: .2 });
 const inner = M({ color: 0x15171c, roughness: .8, metalness: .1 });
 const t = 0.035;
@@ -86,12 +86,13 @@ const shelfY = [floorY + t, floorY + .37, floorY + .66, floorY + .93, floorY + 1
 shelfY.slice(1).forEach(y => { mesh(boxG(W - 2 * t, .014, D - .16), blackMat, 0, y - .007, -.02, fridge); mesh(boxG(W - 2 * t, .03, .012), black, 0, y, D / 2 - .1, fridge); });
 
 // iluminação interna: fita de LED + luzes
-const ledMat = new T.MeshBasicMaterial({ color: 0xffffff });
+const ledMat = new T.MeshBasicMaterial({ color: 0xffffff }), leds = [];
 [-1, 1].forEach(s => {
   const x = s * (W / 2 - t - .012);
-  for (let i = 0; i < 26; i++) mesh(new T.SphereGeometry(.008, 8, 6), ledMat, x, floorY + .12 + i * .052, D / 2 - .09, fridge);
+  for (let i = 0; i < 26; i++) leds.push({ x, y: floorY + .12 + i * .052, z: D / 2 - .09 });
 });
-[[-.3, .55], [.3, .55], [-.3, -.25], [.3, -.25]].forEach(([x, y]) => { const p = new T.PointLight(0xeaf6ff, .75, 2.0, 1.8); p.position.set(x, y, D / 2 - .08); fridge.add(p); });
+{ const im = new T.InstancedMesh(new T.SphereGeometry(.008, 6, 4), ledMat, leds.length), o = new T.Object3D(); leds.forEach((l, i) => { o.position.set(l.x, l.y, l.z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); fridge.add(im); }
+[[0, .5], [0, -.3]].forEach(([x, y]) => { const p = new T.PointLight(0xeaf6ff, 1.5, 2.4, 1.6); p.position.set(x, y, D / 2 - .08); fridge.add(p); });
 
 /* ---------- bebidas (sem marca) ---------- */
 function instanced(geo, mat, items) {
@@ -133,10 +134,10 @@ let k = 0;
 });
 instanced(canG, M({ roughness: .28, metalness: .75 }), cans);
 instanced(canTopG, M({ roughness: .25, metalness: 1 }), canTops);
-instanced(petG, new T.MeshPhysicalMaterial({ roughness: .12, metalness: 0, clearcoat: 1, clearcoatRoughness: .1 }), pets);
+instanced(petG, M({ roughness: .1, metalness: .05 }), pets);
 instanced(capG, M({ roughness: .5 }), petCaps);
 instanced(bandG, M({ roughness: .6, side: T.DoubleSide }), petBands);
-instanced(glassG, new T.MeshPhysicalMaterial({ roughness: .08, metalness: 0, clearcoat: 1 }), glass);
+instanced(glassG, M({ roughness: .06, metalness: .05 }), glass);
 instanced(capG, M({ roughness: .3, metalness: .8 }), glassCaps);
 instanced(bandG, M({ roughness: .7, side: T.DoubleSide }), glassBands);
 
@@ -162,7 +163,7 @@ const frostMat = new T.ShaderMaterial({
    float al=clamp(f*(.7+.4*b)+haze,0.,.95);
    gl_FragColor=vec4(mix(vec3(.80,.90,1.),vec3(1.),f*b),al);}`
 });
-const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .09, roughness: 0, metalness: 0, envMapIntensity: 1.6, clearcoat: 1, depthWrite: false });
+const glassMat = M({ color: 0xffffff, transparent: true, opacity: .1, roughness: 0, metalness: 0, envMapIntensity: 1.8, depthWrite: false });
 const streak = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 256, 300); gr.addColorStop(.18, 'rgba(255,255,255,0)'); gr.addColorStop(.3, 'rgba(255,255,255,.2)'); gr.addColorStop(.38, 'rgba(255,255,255,.04)'); gr.addColorStop(.46, 'rgba(255,255,255,.13)'); gr.addColorStop(.56, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 512); return new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, blending: T.AdditiveBlending }); })();
 const dW = W / 2 - .012, dH = H - PL - .02, fr = .045, dz = D / 2 + .022;
 [-1, 1].forEach(s => {
@@ -187,7 +188,7 @@ const dW = W / 2 - .012, dH = H - PL - .02, fr = .045, dz = D / 2 + .022;
    ===================================================================== */
 const ac = new T.Group(); scene.add(ac);
 const AW = 1.12, AH = .34, AD = .25;
-const white = new T.MeshPhysicalMaterial({ color: 0xf1f2f4, roughness: .46, metalness: 0, clearcoat: .35, clearcoatRoughness: .4, sheen: .3 });
+const white = M({ color: 0xf1f2f4, roughness: .4, metalness: 0 });
 {
   const s = new T.Shape();
   s.moveTo(0, .035); s.lineTo(0, AH); s.lineTo(AD * .55, AH); s.quadraticCurveTo(AD, AH, AD, AH * .72);
@@ -229,8 +230,8 @@ function fog(parent, n, spawn, color = 0xe6f4ff) {
   });
 }
 const R = (a, b) => a + Math.random() * (b - a);
-const fogAC = fog(ac, 26, p => { p.s.position.set(R(-AW * .4, AW * .4), -AH / 2 + .01, AD / 2 - .02); p.v.set(R(-.03, .03), R(-.34, -.2), R(.1, .2)); p.life = R(2.2, 3.6); p.k = R(.22, .36); p.o = R(.1, .2); });
-const fogFr = fog(fridge, 34, p => {
+const fogAC = fog(ac, 14, p => { p.s.position.set(R(-AW * .4, AW * .4), -AH / 2 + .01, AD / 2 - .02); p.v.set(R(-.03, .03), R(-.34, -.2), R(.1, .2)); p.life = R(2.2, 3.6); p.k = R(.22, .36); p.o = R(.1, .2); });
+const fogFr = fog(fridge, 18, p => {
   const topSeam = false;
   p.s.position.set(R(-W * .46, W * .46), topSeam ? top - .08 : floorY + R(-.02, .1), D / 2 + .05);
   p.v.set(R(-.07, .07), topSeam ? R(-.2, -.1) : R(-.16, -.07), R(.05, .16)); p.life = R(3.5, 6); p.k = R(.3, .52); p.o = R(.08, .17); p.floor = y0 + .04;
@@ -241,13 +242,13 @@ const BASE = { fy: -.52, ay: .42 };
 function layout() {
   const w = host.clientWidth, h = host.clientHeight; if (!w || !h) return;
   renderer.setSize(w, h, false); cam.aspect = w / h;
-  const narrow = cam.aspect < .95;
-  fridge.position.set(narrow ? .28 : .5, -.12, 0);
-  ac.position.set(narrow ? -.36 : -.5, narrow ? 1.12 : .33, narrow ? -.2 : .78);
-  ac.scale.setScalar(narrow ? .8 : .74);
-  const halfH = narrow ? 1.52 : 1.28, halfW = narrow ? 1.12 : 1.5, tan = Math.tan(T.MathUtils.degToRad(cam.fov / 2));
-  cam.position.set(0, narrow ? .12 : 0, Math.max(halfH / tan, halfW / (tan * cam.aspect)) + .4); cam.lookAt(0, narrow ? .12 : 0, 0); cam.updateProjectionMatrix();
+  // composição fixa: o palco tem sempre a mesma proporção (4:5), então nada muda de lugar entre telas
+  fridge.position.x = .28; ac.position.set(-.3, 1.06, -.2); ac.scale.setScalar(.8);
+  const tan = Math.tan(T.MathUtils.degToRad(cam.fov / 2)), halfH = 1.5, halfW = 1.2;
+  cam.position.set(.05, -.02, Math.max(halfH / tan, halfW / (tan * cam.aspect))); cam.lookAt(.05, -.02, 0); cam.updateProjectionMatrix();
+  const vit = host.parentNode; vit.style.setProperty('--k', Math.max(.62, Math.min(1.15, vit.clientWidth / 520)).toFixed(3));
 }
+fridge.position.y = -.12;
 layout(); new ResizeObserver(layout).observe(host);
 
 /* ---------- interação: movimento suave com o mouse ---------- */
@@ -255,24 +256,28 @@ let mx = 0, my = 0, tx = 0, ty = 0;
 hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1; });
 hero.addEventListener('pointerleave', () => { tx = ty = 0; });
 
-let visible = true, last = performance.now(), time = 0;
-new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) { last = performance.now(); requestAnimationFrame(tick); } }).observe(host);
+let visible = false, running = false, last = performance.now(), time = 0, frames = 0, slow = 0, tier = 0;
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+function start() { if (running || !visible || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
 function tick(now) {
-  if (!visible) return;
-  const dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
+  if (!visible || document.hidden) { running = false; return; }
+  const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; time += dt;
+  // qualidade adaptativa: se o aparelho não acompanha, reduz resolução e depois desliga sombras
+  if (++frames > 20 && frames < 400) { if (raw > .03) slow++; if (slow > 25 && tier < 2) { slow = 0; tier++; if (tier === 1) { PR = Math.min(PR, 1); renderer.setPixelRatio(PR); layout(); } else { renderer.shadowMap.enabled = false; key.castShadow = false; scene.traverse(o => o.material && (o.material.needsUpdate = true)); } } }
   const kf = 1 - Math.exp(-dt * 4.5); mx += (tx - mx) * kf; my += (ty - my) * kf;
   fridge.rotation.y = BASE.fy + mx * .42 + Math.sin(time * .45) * .035;
   fridge.rotation.x = my * .07;
-  fridge.position.y += ((-.12 + Math.sin(time * .9) * .012) - fridge.position.y) * .2;
+  fridge.position.y = -.12 + Math.sin(time * .9) * .012;
   ac.rotation.y = BASE.ay + mx * .09 + Math.sin(time * .4 + 1) * .008;
   ac.rotation.x = .08 + my * .025;
-  
   louver.rotation.x = .55 + Math.sin(time * .5) * .16;
   frostU.g.value = Math.min(.26, time * .026) * (.94 + .06 * Math.sin(time * .6));   // o gelo avança das bordas para o centro
   fogAC(dt); fogFr(dt);
   renderer.render(scene, cam);
-  if (!still) requestAnimationFrame(tick);
+  if (still) { running = false; return; }
+  requestAnimationFrame(tick);
 }
-requestAnimationFrame(tick);
-host.classList.add('ready');
+new IntersectionObserver(es => { visible = es[0].isIntersecting; start(); }).observe(host);
+document.addEventListener('visibilitychange', start);
+// compila os shaders sem travar a página e só então mostra a cena
+(renderer.compileAsync ? renderer.compileAsync(scene, cam) : Promise.resolve()).then(() => { host.classList.add('ready'); start(); });
