@@ -12,6 +12,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
 host.appendChild(renderer.domElement);
 
 const scene = new T.Scene();
@@ -35,13 +36,17 @@ const cam = new T.PerspectiveCamera(28, 1, 0.1, 50);
 
 /* ---------- luzes ---------- */
 scene.add(new T.HemisphereLight(0xcfe8ff, 0x050a1e, 0.55));
-const key = new T.DirectionalLight(0xffffff, 2.2); key.position.set(-3, 4, 6); scene.add(key);
-const rim = new T.DirectionalLight(0x4fb6ff, 2.4); rim.position.set(5, 2, -4); scene.add(rim);
+const key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(-2.6, 4.2, 6); scene.add(key);
+key.castShadow = true; key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 6; key.shadow.bias = -.0004; key.shadow.normalBias = .02;
+Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 16 });
+const fill = new T.DirectionalLight(0xdfeaff, .7); fill.position.set(4, 1.5, 5); scene.add(fill);
+const rim = new T.DirectionalLight(0x6fbfff, .9); rim.position.set(5, 2, -4); scene.add(rim);
 
 /* ---------- utilidades ---------- */
 const M = (o) => new T.MeshStandardMaterial(o);
 const mesh = (geo, mat, x = 0, y = 0, z = 0, parent) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); parent && parent.add(m); return m; };
 const boxG = (w, h, d) => new T.BoxGeometry(w, h, d);
+const rbox = (w, h, d, r = .012) => { r = Math.min(r, w / 2 - .001, h / 2 - .001, d / 2 - .001); const sh = new T.Shape(); sh.moveTo(-w / 2 + r, -h / 2 + r); sh.lineTo(w / 2 - r, -h / 2 + r); sh.lineTo(w / 2 - r, h / 2 - r); sh.lineTo(-w / 2 + r, h / 2 - r); sh.closePath(); const g = new T.ExtrudeGeometry(sh, { depth: d - 2 * r, bevelEnabled: true, bevelSize: r, bevelThickness: r, bevelSegments: 4 }); g.translate(0, 0, -(d - 2 * r) / 2); return g; };
 const softTex = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
   const r = g.createRadialGradient(64, 64, 0, 64, 64, 64);
@@ -55,21 +60,24 @@ const softTex = (() => {
 const fridge = new T.Group(); scene.add(fridge);
 const W = 1.3, H = 2.05, D = 0.74, PL = 0.36;           // largura, altura, profundidade, rodapé
 const y0 = -H / 2, top = H / 2, floorY = y0 + PL;       // base, topo, piso interno
-const black = M({ color: 0x0b0c0f, roughness: .32, metalness: .65 });
+const black = new T.MeshPhysicalMaterial({ color: 0x0d0e11, roughness: .42, metalness: .35, clearcoat: .5, clearcoatRoughness: .35 });
 const blackMat = M({ color: 0x0a0a0c, roughness: .7, metalness: .2 });
 const inner = M({ color: 0x15171c, roughness: .8, metalness: .1 });
 const t = 0.035;
 // carcaça oca
-mesh(boxG(t, H - PL, D), black, -W / 2 + t / 2, floorY + (H - PL) / 2, 0, fridge);
-mesh(boxG(t, H - PL, D), black, W / 2 - t / 2, floorY + (H - PL) / 2, 0, fridge);
-mesh(boxG(W, t, D), black, 0, top - t / 2, 0, fridge);
+mesh(rbox(t, H - PL, D, .01), black, -W / 2 + t / 2, floorY + (H - PL) / 2, 0, fridge);
+mesh(rbox(t, H - PL, D, .01), black, W / 2 - t / 2, floorY + (H - PL) / 2, 0, fridge);
+mesh(rbox(W, t, D, .01), black, 0, top - t / 2, 0, fridge);
+{ const ev = mesh(boxG(W - 2 * t - .08, .13, .34), blackMat, 0, top - t - .065, -.12, fridge); for (let i = 0; i < 14; i++) mesh(boxG(.012, .09, .006), inner, -W / 2 + .16 + i * ((W - .32) / 13), top - t - .065, .052, fridge); }
 mesh(boxG(W - 2 * t, H - PL, t), inner, 0, floorY + (H - PL) / 2, -D / 2 + t / 2, fridge);
+[-1, 1].forEach(q => mesh(boxG(.004, H - PL - .05, D - .07), inner, q * (W / 2 - t - .002), floorY + (H - PL) / 2, -.01, fridge));
 mesh(boxG(W - 2 * t, t, D - t), inner, 0, floorY + t / 2, 0, fridge);
 mesh(boxG(t * .9, H - PL - t, .05), black, 0, floorY + (H - PL) / 2, D / 2 - .03, fridge);      // coluna central
 // rodapé com grade
-mesh(boxG(W, PL, D), black, 0, y0 + PL / 2, 0, fridge);
-mesh(boxG(W * .7, PL * .46, .02), blackMat, 0, y0 + PL * .34, D / 2 + .002, fridge);
-for (let i = 0; i < 6; i++) { const s = mesh(boxG(W * .68, .012, .03), black, 0, y0 + PL * .16 + i * .026, D / 2 + .012, fridge); s.rotation.x = .5; }
+mesh(rbox(W, PL - .012, D, .014), black, 0, y0 + PL / 2 - .006, 0, fridge);
+mesh(boxG(W - .02, .012, D - .02), blackMat, 0, floorY - .006, 0, fridge);
+mesh(boxG(W * .7, PL * .5, .05), M({ color: 0x030304, roughness: .9 }), 0, y0 + PL * .33, D / 2 - .02, fridge);
+for (let i = 0; i < 7; i++) { const s = mesh(rbox(W * .7, .01, .034, .004), black, 0, y0 + PL * .12 + i * .024, D / 2 + .004, fridge); s.rotation.x = .6; }
 const chrome = M({ color: 0xcfd6df, roughness: .2, metalness: 1 });
 [[-1, 1], [1, 1], [-1, -1], [1, -1]].forEach(([a, b]) => mesh(new T.CylinderGeometry(.03, .035, .05, 16), chrome, a * (W / 2 - .09), y0 - .025, b * (D / 2 - .09), fridge));
 
@@ -88,14 +96,14 @@ const ledMat = new T.MeshBasicMaterial({ color: 0xffffff });
 /* ---------- bebidas (sem marca) ---------- */
 function instanced(geo, mat, items) {
   const im = new T.InstancedMesh(geo, mat, items.length), d = new T.Object3D(), c = new T.Color();
-  items.forEach((it, i) => { d.position.set(it.x, it.y, it.z); d.scale.setScalar(it.s || 1); d.rotation.y = it.r || 0; d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, c.set(it.c)); });
+  items.forEach((it, i) => { const j = (n) => (Math.sin((it.x * 91.7 + it.z * 37.3 + it.y * 13.1) * n) * .5) * .007; d.position.set(it.x + j(7), it.y, it.z + j(11)); d.scale.setScalar(it.s || 1); d.rotation.y = it.x * 40 + it.z * 17; d.updateMatrix(); im.setMatrixAt(i, d.matrix); im.setColorAt(i, c.set(it.c)); });
   im.instanceColor.needsUpdate = true; fridge.add(im); return im;
 }
 const lathe = (pts) => new T.LatheGeometry(pts.map(p => new T.Vector2(p[0], p[1])), 20);
-const petG = lathe([[0, 0], [.03, 0], [.033, .012], [.033, .13], [.029, .15], [.014, .19], [.0125, .2], [.0125, .215]]);
+const petG = lathe([[0, .006], [.012, 0], [.028, .002], [.033, .016], [.033, .05], [.0315, .058], [.033, .066], [.033, .128], [.03, .146], [.02, .172], [.014, .19], [.0125, .196], [.016, .199], [.0125, .202], [.0125, .215]]);
 const glassG = lathe([[0, 0], [.027, 0], [.03, .008], [.03, .11], [.0125, .17], [.011, .225]]);
-const canG = new T.CylinderGeometry(.031, .031, .115, 20); canG.translate(0, .0575, 0);
-const canTopG = new T.CylinderGeometry(.027, .031, .006, 20); canTopG.translate(0, .118, 0);
+const canG = lathe([[0, .004], [.024, 0], [.031, .01], [.031, .1], [.0265, .113], [.0265, .118], [.024, .118]]);
+const canTopG = new T.CylinderGeometry(.0255, .0255, .004, 20); canTopG.translate(0, .1145, 0);
 const capG = new T.CylinderGeometry(.0145, .0145, .016, 14);
 const bandG = new T.CylinderGeometry(.0338, .0338, .055, 20, 1, true);
 
@@ -154,45 +162,56 @@ const frostMat = new T.ShaderMaterial({
    float al=clamp(f*(.7+.4*b)+haze,0.,.95);
    gl_FragColor=vec4(mix(vec3(.80,.90,1.),vec3(1.),f*b),al);}`
 });
-const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .07, roughness: .03, metalness: 0, envMapIntensity: 1.1, depthWrite: false });
+const glassMat = new T.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: .09, roughness: 0, metalness: 0, envMapIntensity: 1.6, clearcoat: 1, depthWrite: false });
+const streak = (() => { const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 256, 300); gr.addColorStop(.18, 'rgba(255,255,255,0)'); gr.addColorStop(.3, 'rgba(255,255,255,.2)'); gr.addColorStop(.38, 'rgba(255,255,255,.04)'); gr.addColorStop(.46, 'rgba(255,255,255,.13)'); gr.addColorStop(.56, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 256, 512); return new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true, depthWrite: false, blending: T.AdditiveBlending }); })();
 const dW = W / 2 - .012, dH = H - PL - .02, fr = .045, dz = D / 2 + .022;
 [-1, 1].forEach(s => {
   const d = new T.Group(); d.position.set(s * (dW / 2 + .004), floorY + dH / 2 + .01, dz); fridge.add(d);
-  mesh(boxG(dW, fr, .04), black, 0, dH / 2 - fr / 2, 0, d); mesh(boxG(dW, fr, .04), black, 0, -dH / 2 + fr / 2, 0, d);
-  mesh(boxG(fr, dH, .04), black, -dW / 2 + fr / 2, 0, 0, d); mesh(boxG(fr, dH, .04), black, dW / 2 - fr / 2, 0, 0, d);
+  mesh(rbox(dW, fr, .042, .008), black, 0, dH / 2 - fr / 2, 0, d); mesh(rbox(dW, fr, .042, .008), black, 0, -dH / 2 + fr / 2, 0, d);
+  mesh(rbox(fr, dH, .042, .008), black, -dW / 2 + fr / 2, 0, 0, d); mesh(rbox(fr, dH, .042, .008), black, dW / 2 - fr / 2, 0, 0, d);
+  [1, -1].forEach(v => mesh(new T.CylinderGeometry(.012, .012, .035, 12), chrome, s * (dW / 2 - .012), v * (dH / 2 + .012), .0, d));
+  { const g2 = dW - 2 * fr, h2 = dH - 2 * fr, gk = M({ color: 0x24262b, roughness: .9 }); mesh(boxG(g2, .008, .01), gk, 0, h2 / 2 - .004, .016, d); mesh(boxG(g2, .008, .01), gk, 0, -h2 / 2 + .004, .016, d); mesh(boxG(.008, h2, .01), gk, -g2 / 2 + .004, 0, .016, d); mesh(boxG(.008, h2, .01), gk, g2 / 2 - .004, 0, .016, d); }
   const gw = dW - 2 * fr, gh = dH - 2 * fr;
   mesh(new T.PlaneGeometry(gw, .17), M({ color: 0x1a1d24, roughness: .5, metalness: .3 }), 0, gh / 2 - .085, -.012, d);   // faixa superior
   const gl = mesh(new T.PlaneGeometry(gw, gh), glassMat, 0, 0, .004, d); gl.renderOrder = 2;
+  const st = mesh(new T.PlaneGeometry(gw, gh), streak, 0, 0, .006, d); st.renderOrder = 2;
   const f = mesh(new T.PlaneGeometry(gw, gh), frostMat, 0, 0, .008, d); f.renderOrder = 3;
-  mesh(boxG(.022, .34, .03), black, -s * (dW / 2 - fr - .005), 0, .04, d);                                         // puxador
+  mesh(rbox(.024, .36, .03, .008), black, -s * (dW / 2 - fr * .5), 0, .05, d); [1, -1].forEach(v => mesh(boxG(.018, .02, .03), black, -s * (dW / 2 - fr * .5), v * .15, .03, d));                                         // puxador
 });
 // sombra de contato
-{ const sh = mesh(new T.PlaneGeometry(2.6, 1.9), new T.MeshBasicMaterial({ map: softTex, color: 0x000000, transparent: true, opacity: .55, depthWrite: false }), 0, y0 - .05, 0, fridge); sh.rotation.x = -Math.PI / 2; }
+{ const sh = mesh(new T.PlaneGeometry(2.4, 1.7), new T.MeshBasicMaterial({ map: softTex, color: 0x000000, transparent: true, opacity: .6, depthWrite: false }), 0, y0 - .05, 0, fridge); sh.rotation.x = -Math.PI / 2;
+  const fl = mesh(new T.PlaneGeometry(9, 9), new T.ShadowMaterial({ opacity: .2 }), 0, y0 - .052, 0, fridge); fl.rotation.x = -Math.PI / 2; fl.receiveShadow = true; fl.userData.noCast = true; }
 
 /* =====================================================================
    AR-CONDICIONADO SPLIT (genérico, branco)
    ===================================================================== */
 const ac = new T.Group(); scene.add(ac);
 const AW = 1.12, AH = .34, AD = .25;
-const white = new T.MeshPhysicalMaterial({ color: 0xf3f5f8, roughness: .32, metalness: 0, clearcoat: .6, clearcoatRoughness: .25 });
+const white = new T.MeshPhysicalMaterial({ color: 0xf1f2f4, roughness: .46, metalness: 0, clearcoat: .35, clearcoatRoughness: .4, sheen: .3 });
 {
   const s = new T.Shape();
   s.moveTo(0, .035); s.lineTo(0, AH); s.lineTo(AD * .55, AH); s.quadraticCurveTo(AD, AH, AD, AH * .72);
   s.lineTo(AD, AH * .34); s.quadraticCurveTo(AD * .98, .03, AD * .62, 0); s.lineTo(.03, 0); s.quadraticCurveTo(0, 0, 0, .035);
-  const g = new T.ExtrudeGeometry(s, { depth: AW, bevelEnabled: true, bevelSize: .012, bevelThickness: .012, bevelSegments: 4, curveSegments: 20 });
+  const g = new T.ExtrudeGeometry(s, { depth: AW, bevelEnabled: true, bevelSize: .016, bevelThickness: .016, bevelSegments: 6, curveSegments: 28 });
   g.rotateY(-Math.PI / 2); g.translate(AW / 2, -AH / 2, -AD / 2);
   mesh(g, white, 0, 0, 0, ac);
   const dark = M({ color: 0x1b1f27, roughness: .7 });
-  const vent = mesh(boxG(AW * .86, .034, .05), dark, 0, -AH / 2 + .035, AD / 2 - .055, ac); vent.rotation.x = .75;      // saída de ar
+  const vent = mesh(boxG(AW * .88, .04, .07), M({ color: 0x08090c, roughness: .95 }), 0, -AH / 2 + .034, AD / 2 - .06, ac); vent.rotation.x = .75;
+  for (let i = 0; i < 15; i++) { const v = mesh(boxG(.004, .03, .04), M({ color: 0x9aa1ab, roughness: .6 }), -AW * .42 + i * (AW * .84 / 14), -AH / 2 + .03, AD / 2 - .05, ac); v.rotation.x = .75; }
+  const seam = M({ color: 0x9aa0a9, roughness: .7 });
+  [-1, 1].forEach(q => mesh(boxG(.0025, AH * .52, .003), seam, q * AW * .455, .035, AD / 2 + .0125, ac));
+  mesh(boxG(AW * .91, .0025, .003), seam, 0, AH / 2 - .055, AD / 2 - .012, ac);      // saída de ar
   for (let i = 0; i < 9; i++) mesh(boxG(AW * .8, .004, .012), dark, 0, AH / 2 + .013, -AD / 2 + .03 + i * .014, ac);   // entrada superior
   mesh(boxG(AW * .98, .003, .004), M({ color: 0xc3c9d2, roughness: .5 }), 0, -AH / 2 + .135, AD / 2 + .011, ac);       // friso
   const c = document.createElement('canvas'); c.width = 128; c.height = 64; const x = c.getContext('2d');
-  x.fillStyle = '#7fe8ff'; x.font = '600 46px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('18°', 64, 34);
+  x.fillStyle = 'rgba(255,255,255,.92)'; x.font = '300 44px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('18°', 64, 34);
   mesh(new T.PlaneGeometry(.09, .045), new T.MeshBasicMaterial({ map: new T.CanvasTexture(c), transparent: true }), AW / 2 - .16, -.02, AD / 2 + .014, ac);
   mesh(new T.SphereGeometry(.006, 10, 8), new T.MeshBasicMaterial({ color: 0x3dff8a }), AW / 2 - .07, -.02, AD / 2 + .012, ac);
 }
 const louver = new T.Group(); louver.position.set(0, -AH / 2 + .03, AD / 2 - .07); ac.add(louver);
-mesh(boxG(AW * .86, .006, .075), white, 0, 0, .035, louver);
+mesh(rbox(AW * .87, .007, .08, .003), white, 0, 0, .035, louver);
+
+[fridge, ac].forEach(g => g.traverse(o => { if (o.isMesh && !o.material.transparent && !o.userData.noCast && !o.material.isMeshBasicMaterial) { o.castShadow = true; o.receiveShadow = true; } }));
 
 /* ---------- névoa fria ---------- */
 function fog(parent, n, spawn, color = 0xe6f4ff) {
@@ -224,8 +243,8 @@ function layout() {
   renderer.setSize(w, h, false); cam.aspect = w / h;
   const narrow = cam.aspect < .95;
   fridge.position.set(narrow ? .28 : .5, -.12, 0);
-  ac.position.set(narrow ? -.36 : -.86, narrow ? 1.12 : .7, narrow ? -.2 : .1);
-  ac.scale.setScalar(narrow ? .8 : .82);
+  ac.position.set(narrow ? -.36 : -.5, narrow ? 1.12 : .33, narrow ? -.2 : .78);
+  ac.scale.setScalar(narrow ? .8 : .74);
   const halfH = narrow ? 1.52 : 1.28, halfW = narrow ? 1.12 : 1.5, tan = Math.tan(T.MathUtils.degToRad(cam.fov / 2));
   cam.position.set(0, narrow ? .12 : 0, Math.max(halfH / tan, halfW / (tan * cam.aspect)) + .4); cam.lookAt(0, narrow ? .12 : 0, 0); cam.updateProjectionMatrix();
 }
@@ -246,10 +265,10 @@ function tick(now) {
   fridge.rotation.y = BASE.fy + mx * .42 + Math.sin(time * .45) * .035;
   fridge.rotation.x = my * .07;
   fridge.position.y += ((-.12 + Math.sin(time * .9) * .012) - fridge.position.y) * .2;
-  ac.rotation.y = BASE.ay + mx * .34 + Math.sin(time * .5 + 1) * .03;
-  ac.rotation.x = .1 + my * .1;
-  ac.position.y += Math.sin(time * 1.1) * .0004;
-  louver.rotation.x = .55 + Math.sin(time * .7) * .28;
+  ac.rotation.y = BASE.ay + mx * .09 + Math.sin(time * .4 + 1) * .008;
+  ac.rotation.x = .08 + my * .025;
+  
+  louver.rotation.x = .55 + Math.sin(time * .5) * .16;
   frostU.g.value = Math.min(.26, time * .026) * (.94 + .06 * Math.sin(time * .6));   // o gelo avança das bordas para o centro
   fogAC(dt); fogFr(dt);
   renderer.render(scene, cam);
