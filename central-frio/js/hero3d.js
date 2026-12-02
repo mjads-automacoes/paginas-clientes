@@ -8,11 +8,14 @@ let renderer;
 try {
   renderer = new T.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 } catch (e) { host.classList.add('nogl'); throw e; }
-let PR = Math.min(devicePixelRatio, 1.5); renderer.setPixelRatio(PR);
+const coarse = matchMedia('(pointer:coarse)').matches;
+let PR = Math.min(devicePixelRatio, coarse ? 1.2 : 1.25); renderer.setPixelRatio(PR);
+// a montagem é dividida em etapas curtas para não travar a página enquanto carrega
+const step = () => new Promise(r => requestAnimationFrame(() => setTimeout(r, 0)));
 renderer.outputColorSpace = T.SRGBColorSpace;
 renderer.toneMapping = T.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFSoftShadowMap;
+renderer.shadowMap.enabled = !coarse; renderer.shadowMap.type = T.PCFSoftShadowMap; renderer.shadowMap.autoUpdate = false;
 host.appendChild(renderer.domElement);
 
 const scene = new T.Scene();
@@ -34,6 +37,7 @@ const cam = new T.PerspectiveCamera(28, 1, 0.1, 50);
   pm.dispose();
 }
 
+await step();
 /* ---------- luzes ---------- */
 scene.add(new T.HemisphereLight(0xcfe8ff, 0x050a1e, 0.55));
 const key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(-2.6, 4.2, 6); scene.add(key);
@@ -94,6 +98,7 @@ const ledMat = new T.MeshBasicMaterial({ color: 0xffffff }), leds = [];
 { const im = new T.InstancedMesh(new T.SphereGeometry(.008, 6, 4), ledMat, leds.length), o = new T.Object3D(); leds.forEach((l, i) => { o.position.set(l.x, l.y, l.z); o.updateMatrix(); im.setMatrixAt(i, o.matrix); }); fridge.add(im); }
 [[0, .5], [0, -.3]].forEach(([x, y]) => { const p = new T.PointLight(0xeaf6ff, 1.5, 2.4, 1.6); p.position.set(x, y, D / 2 - .08); fridge.add(p); });
 
+await step();
 /* ---------- bebidas (sem marca) ---------- */
 function instanced(geo, mat, items) {
   const im = new T.InstancedMesh(geo, mat, items.length), d = new T.Object3D(), c = new T.Color();
@@ -141,6 +146,7 @@ instanced(glassG, M({ roughness: .06, metalness: .05 }), glass);
 instanced(capG, M({ roughness: .3, metalness: .8 }), glassCaps);
 instanced(bandG, M({ roughness: .7, side: T.DoubleSide }), glassBands);
 
+await step();
 /* ---------- portas de vidro com gelo ---------- */
 const noise = (() => {
   const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
@@ -186,6 +192,7 @@ const dW = W / 2 - .012, dH = H - PL - .02, fr = .045, dz = D / 2 + .022;
 /* =====================================================================
    AR-CONDICIONADO SPLIT (genérico, branco)
    ===================================================================== */
+await step();
 const ac = new T.Group(); scene.add(ac);
 const AW = 1.12, AH = .34, AD = .25;
 const white = M({ color: 0xf1f2f4, roughness: .4, metalness: 0 });
@@ -214,6 +221,7 @@ mesh(rbox(AW * .87, .007, .08, .003), white, 0, 0, .035, louver);
 
 [fridge, ac].forEach(g => g.traverse(o => { if (o.isMesh && !o.material.transparent && !o.userData.noCast && !o.material.isMeshBasicMaterial) { o.castShadow = true; o.receiveShadow = true; } }));
 
+await step();
 /* ---------- névoa fria ---------- */
 function fog(parent, n, spawn, color = 0xe6f4ff) {
   const ps = [];
@@ -253,7 +261,8 @@ layout(); new ResizeObserver(layout).observe(host);
 
 /* ---------- interação: movimento suave com o mouse ---------- */
 let mx = 0, my = 0, tx = 0, ty = 0;
-hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1; });
+let lastMove = -1e9;
+hero.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; lastMove = performance.now(); const r = hero.getBoundingClientRect(); tx = ((e.clientX - r.left) / r.width) * 2 - 1; ty = ((e.clientY - r.top) / r.height) * 2 - 1; });
 hero.addEventListener('pointerleave', () => { tx = ty = 0; });
 
 let visible = false, running = false, last = performance.now(), time = 0, frames = 0, slow = 0, tier = 0;
@@ -261,9 +270,13 @@ const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 function start() { if (running || !visible || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(tick); }
 function tick(now) {
   if (!visible || document.hidden) { running = false; return; }
-  const raw = (now - last) / 1000, dt = Math.min(.05, raw); last = now; time += dt;
+  // em repouso (ou no celular) roda a 30 quadros por segundo; com o mouse em movimento, a 60
+  const minDt = (coarse || now - lastMove > 1400) ? 1 / 31 : 0, raw = (now - last) / 1000;
+  if (raw < minDt - .003) { requestAnimationFrame(tick); return; }
+  const dt = Math.min(.05, raw); last = now; time += dt;
+  if (renderer.shadowMap.enabled && (frames % 3 === 0 || minDt === 0)) renderer.shadowMap.needsUpdate = true;
   // qualidade adaptativa: se o aparelho não acompanha, reduz resolução e depois desliga sombras
-  if (++frames > 20 && frames < 400) { if (raw > .03) slow++; if (slow > 25 && tier < 2) { slow = 0; tier++; if (tier === 1) { PR = Math.min(PR, 1); renderer.setPixelRatio(PR); layout(); } else { renderer.shadowMap.enabled = false; key.castShadow = false; scene.traverse(o => o.material && (o.material.needsUpdate = true)); } } }
+  if (++frames > 20 && frames < 400) { if (raw > Math.max(minDt, 1 / 60) + .016) slow++; if (slow > 25 && tier < 2) { slow = 0; tier++; if (tier === 1) { PR = Math.min(PR, 1); renderer.setPixelRatio(PR); layout(); } else { renderer.shadowMap.enabled = false; key.castShadow = false; scene.traverse(o => o.material && (o.material.needsUpdate = true)); } } }
   const kf = 1 - Math.exp(-dt * 4.5); mx += (tx - mx) * kf; my += (ty - my) * kf;
   fridge.rotation.y = BASE.fy + mx * .42 + Math.sin(time * .45) * .035;
   fridge.rotation.x = my * .07;

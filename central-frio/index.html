@@ -465,7 +465,7 @@ document.querySelectorAll('.row').forEach(r=>{
 </script>
 <script>
 addEventListener('load',()=>{const go=()=>{const s=document.createElement('script');s.type='module';s.src='js/hero3d.js';document.body.appendChild(s)};
- (window.requestIdleCallback||setTimeout)(go,{timeout:1200})});
+ setTimeout(()=>(window.requestIdleCallback||setTimeout)(go,{timeout:1500}),900)});
 </script>
 </body>
 </html>
