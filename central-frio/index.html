@@ -45,7 +45,8 @@ header .logo{height:78px}
 
 /* hero */
 .hero{position:relative;min-height:100vh;background:var(--night);color:#fff;padding:130px 0 0;overflow:hidden;display:flex;flex-direction:column}
-.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/100% 84px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/84px 100%;mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 75%);-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 0,transparent 75%)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(900px 600px at 78% 45%,rgba(26,163,232,.28),transparent 65%),radial-gradient(700px 500px at 0% 100%,rgba(10,37,148,.55),transparent 70%)}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero .wrap{position:relative;display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;flex:1;width:100%;padding-bottom:56px}
 .hero .mono.top{color:var(--ice);opacity:.7;display:flex;gap:14px;flex-wrap:wrap;margin-bottom:26px}
 .hero .mono.top b{color:var(--cu);font-weight:500}
@@ -66,8 +67,8 @@ h1 .ln:nth-child(2) i{animation-delay:.12s}h1 .ln:nth-child(3) i{animation-delay
 @keyframes glow{to{opacity:.55}}
 .fz{position:relative;height:100%;aspect-ratio:300/520;margin-left:14%;transform-style:preserve-3d;transform:rotateY(var(--ry,-20deg)) rotateX(var(--rx,2deg));transition:transform .5s cubic-bezier(.2,.8,.2,1);cursor:grab}
 .fz svg{display:block;width:100%;height:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
-.fz .side{position:absolute;left:calc(100% - 1px);top:1.9%;height:96.2%;width:64px;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#0a1230,#040a1e);border-radius:0 6px 6px 0}
-.fz .side:after{content:"";position:absolute;left:14px;right:14px;bottom:5%;height:9%;background:repeating-linear-gradient(0deg,#17224a 0 3px,transparent 3px 8px)}
+.fz .side{position:absolute;left:calc(100% - 1px);top:1.9%;height:96.2%;width:64px;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(90deg,#1b1e25,#07080b);border-radius:0 6px 6px 0}
+.fz .side:after{content:"";position:absolute;left:14px;right:14px;bottom:5%;height:9%;background:repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 8px)}
 .frost{animation:fr 5s ease-in-out infinite alternate}
 @keyframes fr{from{opacity:.72}to{opacity:1}}
 .drop{animation:dr 6s linear infinite}
@@ -294,6 +295,7 @@ footer .cp{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,25
 </div></header>
 
 <section class="hero" style="padding-bottom:0">
+ <canvas id="snow"></canvas>
  <div class="wrap">
   <div>
    <div class="mono top"><span>Refrigeração e climatização</span><b>/</b><span>Santos · Guarujá</span><b>/</b><span>Desde 2011</span></div>
@@ -309,28 +311,28 @@ footer .cp{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,25
     <svg viewBox="0 0 300 520" role="img" aria-label="Freezer expositor com bebidas geladas">
      <defs>
       <linearGradient id="gin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1f9ff"/><stop offset="1" stop-color="#9cc6e6"/></linearGradient>
-      <linearGradient id="gcab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#16224f"/><stop offset=".5" stop-color="#1e2c63"/><stop offset="1" stop-color="#0d1638"/></linearGradient>
-      <radialGradient id="gfr" cx=".5" cy=".5" r=".72"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".66" stop-color="#eaf6ff" stop-opacity=".78"/><stop offset="1" stop-color="#fff" stop-opacity=".98"/></radialGradient>
+      <linearGradient id="gcab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0c0e13"/><stop offset=".12" stop-color="#2b3038"/><stop offset=".3" stop-color="#14171d"/><stop offset=".85" stop-color="#0d0f14"/><stop offset="1" stop-color="#23272f"/></linearGradient><linearGradient id="gmet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9edf2"/><stop offset=".25" stop-color="#8d96a3"/><stop offset=".5" stop-color="#f4f6f9"/><stop offset=".75" stop-color="#7c8592"/><stop offset="1" stop-color="#cfd5dd"/></linearGradient><linearGradient id="gled" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".18" stop-color="#dff1ff" stop-opacity=".25"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#02081f" stop-opacity=".35"/></linearGradient><linearGradient id="ghd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cc6ff"/><stop offset="1" stop-color="#0b6fc0"/></linearGradient>
+      <radialGradient id="gfr" cx=".5" cy=".5" r=".72"><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset=".74" stop-color="#eaf6ff" stop-opacity=".72"/><stop offset="1" stop-color="#fff" stop-opacity=".98"/></radialGradient>
       <filter id="fgr" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 2.2 -.75"/></filter>
       <mask id="mfr"><rect x="44" y="92" width="212" height="356" fill="url(#gfr)"/></mask>
       <clipPath id="cgl"><rect x="44" y="92" width="212" height="356" rx="4"/></clipPath>
      </defs>
-     <rect x="18" y="8" width="264" height="500" rx="12" fill="url(#gcab)" stroke="#2a3a7a" stroke-width="1.5"/>
-     <rect x="30" y="18" width="240" height="52" rx="6" fill="#1aa3e8" class="lit"/>
+     <rect x="18" y="8" width="264" height="500" rx="10" fill="url(#gcab)" stroke="#3a404b" stroke-width="1"/>
+     <rect x="28" y="16" width="244" height="56" rx="5" fill="#05070b"/><rect x="32" y="20" width="236" height="48" rx="3" fill="url(#ghd)" class="lit"/>
      <g stroke="#fff" stroke-width="3" stroke-linecap="round" transform="translate(150 44)"><path id="fa" d="M0-15V15M-5-11l5 5 5-5M-5 11l5-5 5 5"/><use href="#fa" transform="rotate(60)"/><use href="#fa" transform="rotate(120)"/></g>
-     <rect x="34" y="82" width="232" height="376" rx="8" fill="#0a1230" stroke="#33448c" stroke-width="2"/>
+     <rect x="32" y="80" width="236" height="380" rx="7" fill="#05070b"/><rect x="35" y="83" width="230" height="374" rx="5" fill="url(#gmet)"/><rect x="42" y="90" width="216" height="360" rx="3" fill="#05070b"/>
      <rect x="44" y="92" width="212" height="356" rx="4" fill="url(#gin)"/>
      <g clip-path="url(#cgl)">
-      <g id="prod"></g>
-      <rect x="44" y="92" width="212" height="356" fill="#1aa3e8" opacity=".1"/>
+      <image href="img/freezer-int.jpg" x="44" y="92" width="212" height="356" preserveAspectRatio="xMidYMid slice"/><rect x="44" y="92" width="212" height="356" fill="url(#gled)"/>
+      <rect x="44" y="92" width="212" height="356" fill="#8fd0ff" opacity=".12"/>
       <polygon class="shine" points="60,92 120,92 40,448 -20,448" fill="#fff" opacity=".16"/>
       <polygon class="shine" points="150,92 168,92 88,448 70,448" fill="#fff" opacity=".1"/>
       <g class="frost"><rect x="44" y="92" width="212" height="356" fill="url(#gfr)"/><rect x="44" y="92" width="212" height="356" filter="url(#fgr)" mask="url(#mfr)"/>
-       <g stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".9" id="cry"></g></g>
+       </g>
       <g fill="#fff"><ellipse class="drop" cx="96" cy="210" rx="2" ry="3.4"/><ellipse class="drop" cx="188" cy="170" rx="1.6" ry="3" style="animation-delay:-2s"/><ellipse class="drop" cx="140" cy="250" rx="1.8" ry="3" style="animation-delay:-4s"/><ellipse class="drop" cx="222" cy="230" rx="1.5" ry="2.6" style="animation-delay:-3s"/></g>
      </g>
-     <rect x="240" y="200" width="9" height="140" rx="4.5" fill="#dfe8f5" stroke="#8fa3c9"/>
-     <g fill="#17224a"><rect x="40" y="468" width="220" height="4" rx="2"/><rect x="40" y="477" width="220" height="4" rx="2"/><rect x="40" y="486" width="220" height="4" rx="2"/></g>
+     <rect x="251" y="190" width="10" height="150" rx="5" fill="#05070b" opacity=".5"/><rect x="249" y="188" width="10" height="150" rx="5" fill="url(#gmet)" stroke="#5b6470" stroke-width=".6"/>
+     <g fill="#000" opacity=".7"><rect x="40" y="468" width="220" height="4" rx="2"/><rect x="40" y="477" width="220" height="4" rx="2"/><rect x="40" y="486" width="220" height="4" rx="2"/></g>
      <rect x="34" y="506" width="26" height="10" rx="2" fill="#070d24"/><rect x="240" y="506" width="26" height="10" rx="2" fill="#070d24"/>
     </svg>
     <span class="side"></span>
@@ -488,25 +490,19 @@ document.querySelectorAll('.row').forEach(r=>{
  (function f(t){const p=Math.max(0,Math.min(1,(t-t0)/D)),v=Math.round(24-42*(1-Math.pow(1-p,3)));el.textContent=(v>0?'+':'')+v;if(p<1)requestAnimationFrame(f)})(t0)})();
 
 /* freezer: bebidas sem marca, cristais de gelo e inclinação com o mouse */
-(()=>{const B='M2,0h14a2,2 0 0 0 2,-2v-36c0,-8 -5,-10 -5,-18v-12h-8v12c0,8 -5,10 -5,18v36a2,2 0 0 0 2,2z';
- const bot=(x,y,c,cap,lb)=>`<g transform="translate(${x} ${y})"><path d="${B}" fill="${c}"/><rect x="4.5" y="-72" width="9" height="4.5" rx="1" fill="${cap}"/>${lb?`<rect x="1" y="-31" width="16" height="15" fill="${lb}" opacity=".9"/>`:''}<rect x="3" y="-36" width="2" height="30" rx="1" fill="#fff" opacity=".35"/></g>`;
- const can=(x,y,c)=>`<g transform="translate(${x} ${y})"><rect y="-32" width="18" height="32" rx="3" fill="${c}"/><ellipse cx="9" cy="-31.5" rx="8" ry="2" fill="#e8edf3"/><path d="M2-8L16-24" stroke="#fff" stroke-width="3" opacity=".55"/><rect x="2.5" y="-28" width="2" height="24" rx="1" fill="#fff" opacity=".35"/></g>`;
- let h='';const X=i=>52+i*22,sh=[176,264,352,442];
- for(let i=0;i<9;i++)h+=bot(X(i),sh[0],'#8a4b12','#e0b23a','#f3ead6');
- for(let i=0;i<9;i++)h+=bot(X(i),sh[1],i%3==2?'#6b3a10':'#1f6b3a','#c9d1d9',i%3==2?'#f3ead6':'#e8f3e4');
- const C=['#d63b3b','#c9d1d9','#1f6fd6','#2aa85a','#f08a24','#111827','#e7c531','#d63b3b','#1f6fd6'];
- for(let i=0;i<9;i++){h+=can(X(i),sh[2],C[i]);h+=can(X(i),sh[2]-34,C[(i+4)%9])}
- const P=[['#2a1408','#d63b3b'],['#2a1408','#d63b3b'],['#f28a1c','#f28a1c'],['#f28a1c','#f28a1c'],['#9bd13a','#2aa85a'],['#9bd13a','#2aa85a'],['#cfe9f7','#1f6fd6'],['#cfe9f7','#1f6fd6'],['#2a1408','#111827']];
- for(let i=0;i<9;i++)h+=bot(X(i),sh[3],P[i][0],P[i][1],'');
- sh.forEach(y=>h+=`<rect x="44" y="${y}" width="212" height="3.5" fill="#b4cbdf"/>`);
- $('#prod').innerHTML=h;
- let c='';const br=(x,y,a,l,n)=>{if(!n)return;const ex=x+Math.cos(a)*l,ey=y+Math.sin(a)*l;c+=`<path d="M${x.toFixed(1)},${y.toFixed(1)}L${ex.toFixed(1)},${ey.toFixed(1)}"/>`;br(ex,ey,a+.55,l*.65,n-1);br(ex,ey,a-.55,l*.65,n-1)};
- [[46,94,.8],[254,94,2.3],[46,446,-.8],[254,446,-2.3],[150,94,1.57],[46,270,0],[254,300,3.14],[110,446,-1.4],[200,446,-1.7]].forEach(([x,y,a])=>br(x,y,a,22,4));
- $('#cry').innerHTML=c;
+(()=>{
  const fz=$('#fz'),w=fz.parentNode;
  w.addEventListener('pointermove',e=>{const r=w.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
   fz.style.setProperty('--ry',(-20+(px-.5)*30)+'deg');fz.style.setProperty('--rx',(2-(py-.5)*8)+'deg');fz.style.setProperty('--sx',((px-.5)*70)+'px')});
  w.addEventListener('pointerleave',()=>{fz.style.removeProperty('--ry');fz.style.removeProperty('--rx');fz.style.removeProperty('--sx')})})();
+
+/* neve caindo no topo */
+(()=>{const c=$('#snow'),x=c.getContext('2d');let W,H,P=[];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const d=Math.min(devicePixelRatio,2);
+ function rs(){W=c.width=c.offsetWidth*d;H=c.height=c.offsetHeight*d;P=Array.from({length:Math.min(130,c.offsetWidth/11|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*2.2+.5)*d,s:Math.random()*.7+.25,p:Math.random()*6.28,a:Math.random()*.6+.25}))}
+ rs();addEventListener('resize',rs);
+ (function lp(){x.clearRect(0,0,W,H);for(const p of P){p.y+=p.s*d*(.6+p.r/d*.35);p.p+=.012;p.x+=Math.sin(p.p)*.35*d;if(p.y>H+6){p.y=-6;p.x=Math.random()*W}
+  x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle='rgba(225,242,255,'+p.a+')';x.fill()}requestAnimationFrame(lp)})()})();
 
 /* aberto agora + semana */
 (()=>{const H=[[0,0],[8,18],[8,18],[8,18],[8,18],[8,18],[8,13]],D=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
@@ -517,6 +513,5 @@ document.querySelectorAll('.row').forEach(r=>{
  let nx='';if(open)nx='Fecha em '+f(b-h)+' (às '+b+'h)';else if(b&&h<a)nx='Abre hoje às 08h';else{let n=(d+1)%7;nx=(n===0?'Abre segunda':'Abre '+(n===(d+1)%7&&n!==0?'amanhã':D[n]))+' às 08h'}
  st.classList.add(open?'ab':'fe');st.querySelector('b').textContent=open?'Aberto agora':'Fechado agora';st.querySelector('span').textContent=nx})();
 </script>
-<!--cand "img/u-1777372341855-4e5324f12d68-900.jpg" "img/u-1758445515456-d2c834db05fc-900.jpg" "img/u-1777372327900-1e117bbe3a7c-900.jpg" "img/u-1544001934-31be32bab7af-900.jpg" "img/u-1768764815101-cb06abef3e41-900.jpg" -->
 </body>
 </html>
