@@ -1,0 +1,25 @@
+name: Baixar fontes
+on:
+  workflow_dispatch:
+    inputs:
+      pasta:
+        required: true
+      arquivos:
+        description: caminhos no repo google/fonts separados por espaco
+        required: true
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          d="${{ github.event.inputs.pasta }}/fonts"; mkdir -p "$d"; pip install -q fonttools brotli
+          for f in ${{ github.event.inputs.arquivos }}; do
+            n=$(basename "$f" .ttf)
+            curl -sSfL "https://raw.githubusercontent.com/google/fonts/main/$f" -o "/tmp/$n.ttf"
+            python3 -c "import sys;from fontTools.ttLib import TTFont;f=TTFont(sys.argv[1]);f.flavor='woff2';f.save(sys.argv[2])" "/tmp/$n.ttf" "$d/$n.woff2"
+          done
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -m "fontes locais" && git push
