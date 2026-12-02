@@ -1,0 +1,21 @@
+name: Baixar arquivo
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+      destino:
+        description: caminho no repositorio
+        required: true
+permissions:
+  contents: write
+jobs:
+  baixar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p "$(dirname "${{ github.event.inputs.destino }}")"
+          curl -sSfL "${{ github.event.inputs.url }}" -o "${{ github.event.inputs.destino }}"
+          git config user.name "github-actions"; git config user.email "actions@github.com"
+          git add -A && git commit -m "arquivo baixado" && git push
