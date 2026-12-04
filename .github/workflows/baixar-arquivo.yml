@@ -3,10 +3,13 @@ on:
   workflow_dispatch:
     inputs:
       url:
-        required: true
+        required: false
       destino:
         description: caminho no repositorio
-        required: true
+        required: false
+      lista:
+        description: varios pares url::destino separados por espaco
+        required: false
 permissions:
   contents: write
 jobs:
@@ -14,8 +17,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: |
-          mkdir -p "$(dirname "${{ github.event.inputs.destino }}")"
-          curl -sSfL "${{ github.event.inputs.url }}" -o "${{ github.event.inputs.destino }}"
+      - env:
+          URL: ${{ github.event.inputs.url }}
+          DEST: ${{ github.event.inputs.destino }}
+          LISTA: ${{ github.event.inputs.lista }}
+        run: |
+          set -f
+          if [ -n "$URL" ]; then LISTA="$URL::$DEST $LISTA"; fi
+          for par in $LISTA; do
+            u="${par%%::*}"; d="${par##*::}"
+            mkdir -p "$(dirname "$d")"
+            curl -sSL --globoff "$u" -o "$d" || echo "FALHOU $u"
+          done
           git config user.name "github-actions"; git config user.email "actions@github.com"
-          git add -A && git commit -m "arquivo baixado" && git push
+          git add -A && git commit -m "arquivos baixados" && git push
