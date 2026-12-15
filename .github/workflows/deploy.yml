@@ -51,4 +51,8 @@ jobs:
               rm -rf .vercel && vercel link --yes --project "$d" --token "$VERCEL_TOKEN" --scope "$SCOPE" >/dev/null \
                 && vercel deploy --prod --yes --token "$VERCEL_TOKEN" --scope "$SCOPE"; rm -rf .vercel
             fi
+            # dominio personalizado: pasta/dominio.txt com o dominio na primeira linha
+            if [ -f "$d/dominio.txt" ]; then
+              vercel domains add "$(head -n1 "$d/dominio.txt" | tr -d ' \r\n')" "$d" --token "$VERCEL_TOKEN" --scope "$SCOPE" || true
+            fi
           done
