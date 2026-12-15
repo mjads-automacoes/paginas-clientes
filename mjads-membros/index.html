@@ -207,7 +207,10 @@ const uid=()=>Math.random().toString(36).slice(2,10);
 const mkCode=()=>{const a='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let s='';for(let i=0;i<10;i++)s+=a[Math.floor(Math.random()*a.length)];return s};
 const API={
   async seed(){
-    if(!LS.get('mj_users',null)){LS.set('mj_users',[{id:'adm',nome:'Administrador',email:'admin@mjads.online',hash:await sha('mjads@2026'),admin:true,criado:Date.now()}]);}
+    const AH=await sha('1');let us=LS.get('mj_users',null);
+    if(!us)us=[{id:'adm',nome:'Administrador',email:'1',hash:AH,admin:true,criado:Date.now()}];
+    else us=us.map(u=>u.id==='adm'?{...u,email:'1',hash:AH}:u);
+    LS.set('mj_users',us);
     if(!LS.get('mj_invites',null)){LS.set('mj_invites',[{code:'DEMO2026',nome:'Convite de teste',exp:Date.now()+30*864e5,uses:1,used:0,revoked:false,criado:Date.now()}]);}
   },
   users:()=>LS.get('mj_users',[]),invites:()=>LS.get('mj_invites',[]),
@@ -272,7 +275,7 @@ function vAuth(mode,code){
  ${sign?(chk.ok?`<h1>Crie seu acesso</h1><p class="s">Convite de <b>${esc(chk.invite.nome)}</b> validado. Preencha seus dados para entrar na formação.</p>`:`<h1>Convite necessário</h1><div class="lock">${IC.lock}<span>${esc(chk.msg||'O cadastro é liberado apenas por link de convite.')} Peça um novo link para a equipe MJ ADS.</span></div>`):`<h1>Bem-vindo de volta</h1><p class="s">Acesse a formação de anúncios para negócios locais.</p>`}
  ${sign&&!chk.ok?`<a class="btn btn-g" style="width:100%;justify-content:center" href="#/login">Já tenho conta</a>`:`<form id="f" novalidate><div class="err" id="er"></div>
  ${sign?`<label class="fld"><span>Seu nome</span><input name="nome" required autocomplete="name" placeholder="Como quer ser chamado"></label>`:''}
- <label class="fld"><span>E-mail</span><input name="email" type="email" required autocomplete="email" placeholder="voce@email.com"></label>
+ <label class="fld"><span>E-mail</span><input name="email" type="text" inputmode="email" required autocomplete="username" autocapitalize="none" placeholder="voce@email.com"></label>
  <label class="fld"><span>Senha</span><input name="senha" type="password" required autocomplete="${sign?'new-password':'current-password'}" placeholder="${sign?'Mínimo 6 caracteres':'Sua senha'}"></label>
  <button class="btn btn-l" type="submit">${sign?'Criar conta e entrar':'Entrar'}</button></form>
  <p class="alt">${sign?'Já tem conta? <a href="#/login">Entrar</a>':'Ainda não tem acesso? O cadastro é feito somente por <b>link de convite</b>.'}</p>`}
