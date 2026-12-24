@@ -88,9 +88,9 @@ h1 .ln:nth-child(2) i{animation-delay:.12s}h1 .ln:nth-child(3) i{animation-delay
 .facts span{color:#9fb2d4;font-size:15px;display:block;margin-top:5px}
 .facts .dot{width:12px;height:12px;border-radius:50%;background:#f25c54;flex:none}
 .facts .ab .dot{background:var(--ok)}
-.facts button{cursor:pointer;transition:background .2s}
-.facts button:hover,.facts button:focus-visible{background:rgba(255,255,255,.07)}
-.facts button svg{width:20px;height:20px;color:var(--ok);flex:none}
+.facts a{cursor:pointer;transition:background .2s}
+.facts a:hover,.facts a:focus-visible{background:rgba(255,255,255,.07)}
+.facts a svg{width:20px;height:20px;color:var(--ok);flex:none}
 
 
 
@@ -450,6 +450,7 @@ footer .cp{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,25
 </div></div>
 
 <script>
+const waLink=(l,st)=>'https://wa.me/'+l.wa+'?text='+encodeURIComponent(`Olá, ${l.ate}! Vim pelo site da Central Frio (${l.nome} ${l.sub}).`+(st?` Quero consultar um produto de ${st}.`:' Quero consultar a disponibilidade de um produto.'));
 const LOJAS=[
  {un:'Santos 01',nome:'Santos',sub:'Loja 1',end:'Av. Senador Dantas, 269',cid:'Santos - SP',ate:'Keli',wa:'5513988809400',gn:'4,8',gc:83,gu:'https://share.google/SW9iitFZfldQ5ExmG'},
  {un:'Santos 02',nome:'Santos',sub:'Loja 2',end:'Av. Rangel Pestana, 64',cid:'Santos - SP',ate:'Carol',wa:'5513992092903',gn:'5,0',gc:1,gu:'https://share.google/fa2MjeT4uBgyZXGyS'},
@@ -461,10 +462,10 @@ const maps=l=>'https://www.google.com/maps/search/?api=1&query='+encodeURICompon
 LOJAS.forEach((l,i)=>{
  $('#lj').insertAdjacentHTML('beforeend',`<div class="et rv"><span class="sm">${l.sub}</span><h3>${l.nome}</h3><p class="ad">${l.end}<br>${l.cid}</p><a class="gr" href="${l.gu}" target="_blank" rel="noopener" aria-label="Ver perfil no Google: nota ${l.gn}"><span class="gs">${G}</span><b>${l.gn}</b><span>${l.gc} ${l.gc>1?'avaliações':'avaliação'} no Google ↗</span></a>
  <div class="who"><b>${l.ate} atende você</b><span>${fmt(l.wa)}</span></div>
- <div class="acts"><a class="w" href="#" data-loja="${i}">Chamar no WhatsApp</a><a class="m" href="${maps(l)}" target="_blank" rel="noopener">Como chegar</a></div></div>`);
- $('#fx').insertAdjacentHTML('beforeend',`<button type="button" data-loja="${i}" aria-label="Falar com ${l.nome} ${l.sub} no WhatsApp"><b><svg><use href="#wa"/></svg>${l.nome}<small>${l.sub.toLowerCase()}</small></b><span>${l.end}</span></button>`);
+ <div class="acts"><a class="w" href="${waLink(l)}" target="_blank" rel="noopener" data-loja="${i}">Chamar no WhatsApp</a><a class="m" href="${maps(l)}" target="_blank" rel="noopener">Como chegar</a></div></div>`);
+ $('#fx').insertAdjacentHTML('beforeend',`<a href="${waLink(l)}" target="_blank" rel="noopener" data-loja="${i}" aria-label="Falar com ${l.nome} ${l.sub} no WhatsApp"><b><svg><use href="#wa"/></svg>${l.nome}<small>${l.sub.toLowerCase()}</small></b><span>${l.end}</span></a>`);
  $('#ft').insertAdjacentHTML('beforeend',`<span>${l.nome} ${l.sub}: ${l.end}</span>`);
- $('#opts').insertAdjacentHTML('beforeend',`<a class="opt" href="#" data-loja="${i}" style="--i:${i}" aria-label="Falar com ${l.ate} no WhatsApp: ${l.nome} ${l.sub}, ${l.end}"><span class="nu">0${i+1}</span><span class="oi"><b>${l.nome}<em>${l.sub}</em></b><span class="ad">${l.end}</span><span class="gg"><span class="gs">${G}</span><span>${l.gn} <u>★</u> · ${l.gc} ${l.gc>1?'avaliações':'avaliação'}<span class="fl"> no Google</span></span></span></span><span class="go"><svg><use href="#wa"/></svg><span><span class="fl">Falar com </span>${l.ate}</span></span></a>`);
+ $('#opts').insertAdjacentHTML('beforeend',`<a class="opt" href="${waLink(l)}" target="_blank" rel="noopener" data-loja="${i}" style="--i:${i}" aria-label="Falar com ${l.ate} no WhatsApp: ${l.nome} ${l.sub}, ${l.end}"><span class="nu">0${i+1}</span><span class="oi"><b>${l.nome}<em>${l.sub}</em></b><span class="ad">${l.end}</span><span class="gg"><span class="gs">${G}</span><span>${l.gn} <u>★</u> · ${l.gc} ${l.gc>1?'avaliações':'avaliação'}<span class="fl"> no Google</span></span></span></span><span class="go"><svg><use href="#wa"/></svg><span><span class="fl">Falar com </span>${l.ate}</span></span></a>`);
 });
 $('#gb').innerHTML=G;
 $('#yr').textContent=new Date().getFullYear();
@@ -474,7 +475,7 @@ let setor='',ult=null;const ov=$('#ov'),md=$('#md'),ctx=$('#ctx');
 const HR=[[0,0],[8,18],[8,18],[8,18],[8,18],[8,18],[8,13]];
 function agora(){const sp=new Date(new Date().toLocaleString('en-US',{timeZone:'America/Sao_Paulo'})),d=sp.getDay(),h=sp.getHours()+sp.getMinutes()/60,[a,b]=HR[d],open=h>=a&&h<b;
  let t='fecha às '+b+'h';if(!open)t=(b&&h<a?'abre hoje':(d+1)%7===0?'abre segunda':'abre amanhã')+' às 08h';return{open,t}}
-function abrir(s){setor=s||'';ctx.style.display=setor?'inline-flex':'none';ctx.textContent=setor?'Assunto: '+setor:'';
+function abrir(s){setor=s||'';document.querySelectorAll('#opts [data-loja]').forEach(a=>a.href=waLink(LOJAS[a.dataset.loja],setor));ctx.style.display=setor?'inline-flex':'none';ctx.textContent=setor?'Assunto: '+setor:'';
  const a=agora(),ms=$('#mst');ms.className='mst '+(a.open?'ab':'fe');ms.querySelector('b').textContent=a.open?'Aberto agora':'Fechado agora';ms.querySelector('em').textContent=a.t;
  $('#mfn').textContent=a.open?'':'As lojas estão fechadas agora, mas você pode deixar sua mensagem.';
  ult=document.activeElement;if(innerWidth===document.documentElement.clientWidth)document.documentElement.style.overflow='hidden';
@@ -486,11 +487,10 @@ $('#cl').onclick=fechar;ov.addEventListener('click',e=>{if(e.target===ov)fechar(
 addEventListener('keydown',e=>{if(e.key==='Escape')fechar()});
 ov.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const f=[...ov.querySelectorAll('a,button')],i=f.indexOf(document.activeElement);
  if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}});
-document.addEventListener('click',e=>{const a=e.target.closest('[data-loja]');if(!a)return;e.preventDefault();
- const l=LOJAS[a.dataset.loja];
- const msg=`Olá, ${l.ate}! Vim pelo site da Central Frio (${l.nome} ${l.sub}).`+(setor?` Quero consultar um produto de ${setor}.`:' Quero consultar a disponibilidade de um produto.');
- window.dataLayer=window.dataLayer||[];dataLayer.push({event:'whatsapp_click',loja:l.nome+' '+l.sub,setor:setor||'geral'});
- window.open('https://wa.me/'+l.wa+'?text='+encodeURIComponent(msg),'_blank');fechar();setor='';});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-loja]');if(!a)return;
+ const l=LOJAS[a.dataset.loja],st=a.closest('#opts')?setor:'';a.href=waLink(l,st);
+ window.dataLayer=window.dataLayer||[];dataLayer.push({event:'whatsapp_click',loja:l.nome+' '+l.sub,setor:st||'geral'});
+ setTimeout(()=>{fechar();setor=''},150);});
 
 /* header + termômetro lateral */
 const hd=$('#hd'),gT=$('#gT'),gD=$('#gD');
